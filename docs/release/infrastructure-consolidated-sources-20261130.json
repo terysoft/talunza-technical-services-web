@@ -1,0 +1,167 @@
+{
+  "status": "SOURCE_CONSOLIDATED_NOT_RELEASED",
+  "parent": "6fda89ec9d79835b3bbc686c22d33e0a325d28f1",
+  "sources": {
+    "main": "debe31fe6b4c2bbeb8e61c1b33c4594aadc8d55a",
+    "inc": "6fda89ec9d79835b3bbc686c22d33e0a325d28f1",
+    "infra": "83aafd683c6d3eb307206b468cedee2ea4daddfc",
+    "security": "3c4bd594bf988225bc6fdfe161845ed9f1a19cf2",
+    "solar": "892f0c955184c38a6502f21ad07d1fe43afe78a1",
+    "discovery": "fb4d384cc052b053a5e23699058e26f29d815d8f"
+  },
+  "exactBlobs": {
+    "app/connectivity/infrastructure/page.tsx": {
+      "source": "infra",
+      "blob": "bb576b1c7842105703997cecd45ade4d6623b4b3"
+    },
+    "app/connectivity/infrastructure/readiness-client.tsx": {
+      "source": "infra",
+      "blob": "27b8823c25e5ca36d311d72584d88290d5497057"
+    },
+    "app/connectivity/infrastructure/readiness.d.mts": {
+      "source": "infra",
+      "blob": "9349412e92e10a6478a85309456dee3c5ea58768"
+    },
+    "app/connectivity/infrastructure/readiness.mjs": {
+      "source": "infra",
+      "blob": "a6cb8f1cde78f89cbbad94003cd9bff284239b91"
+    },
+    "app/connectivity/infrastructure/survey.d.mts": {
+      "source": "infra",
+      "blob": "6e89b12ef3e944ea47178c8f25a6a8463b7859eb"
+    },
+    "app/connectivity/infrastructure/survey.mjs": {
+      "source": "infra",
+      "blob": "b22a6addc27625a3b24b86dbc3976c424428d862"
+    },
+    "app/connectivity/page.tsx": {
+      "source": "infra",
+      "blob": "af073440c2b8e8669c778cf3c39a83a1e2af086a"
+    },
+    "docs/pilots/infrastructure-customer-offer-20261130.md": {
+      "source": "infra",
+      "blob": "bbec8ca1a4e29f5f191ae69eb35dfb2cca33e03a"
+    },
+    "docs/pilots/infrastructure-field-pilot-20261130.md": {
+      "source": "infra",
+      "blob": "6861e677dc673c970a9228d561b80928e6542835"
+    },
+    "docs/release/infrastructure-commercial-handoff-20261130.md": {
+      "source": "infra",
+      "blob": "4f35ef916660bb9958746d2a093fef90b1a676a3"
+    },
+    "docs/release/infrastructure-passport-20261130.md": {
+      "source": "infra",
+      "blob": "2e8c81a058d79fe3eff809c0d450141f80464558"
+    },
+    "docs/release/intelligent-infrastructure-20261130.md": {
+      "source": "infra",
+      "blob": "40d338d7fac52fd5d944caa8d0cfd1ab14475e38"
+    },
+    "infrastructure-prototype/passport.mjs": {
+      "source": "infra",
+      "blob": "a1169930ac6e9ae346bd214a15f5f546999dd675"
+    },
+    "infrastructure-prototype/pilot-economics.mjs": {
+      "source": "infra",
+      "blob": "09e21771f9ef5fb76e2e1c6fcf1cb4525873234a"
+    },
+    "tests/infrastructure-passport.test.mjs": {
+      "source": "infra",
+      "blob": "1c78606abad16b02a674fc046fe9665d57fd1624"
+    },
+    "tests/infrastructure-pilot-economics.test.mjs": {
+      "source": "infra",
+      "blob": "46b55af09a604130e82b3470aed345891379cd1f"
+    },
+    "tests/infrastructure-readiness.test.mjs": {
+      "source": "infra",
+      "blob": "61e1416a476d83514f117eb2a7717d9ca8e52a0c"
+    },
+    "tests/infrastructure-survey.test.mjs": {
+      "source": "infra",
+      "blob": "9e0cb0491f428ac0f496eea7cc4ad8ecd489a9df"
+    },
+    "app/security/SecurityBlueprintBuilder.tsx": {
+      "source": "security",
+      "blob": "d95802c0d360bb1be44c0389b87039787817aa83"
+    },
+    "app/security/page.tsx": {
+      "source": "security",
+      "blob": "7cb200e2a7f07fbce477ff2c4c649542a0c71e43"
+    },
+    "app/security/security.module.css": {
+      "source": "security",
+      "blob": "257b1832098f18f2bb9a50437636b4797ec414cb"
+    },
+    "docs/security-audit-refinement-2026-11-22.md": {
+      "source": "security",
+      "blob": "781fcf81738ac0b51aca65e18347de7e50bff1fc"
+    },
+    "docs/security-sector-v1.md": {
+      "source": "security",
+      "blob": "6a9b2b95bbe2bb8828db9876be05b4df867d9a4e"
+    },
+    "scripts/security-site-contract.mjs": {
+      "source": "security",
+      "blob": "51d6058c2547099ae6301c3d7b92fe6b553043ce"
+    },
+    "app/solar/assessment/page.tsx": {
+      "source": "solar",
+      "blob": "e974c7c329f92b50fcec966042a1f53a8d59f6f7"
+    },
+    "app/solar/guide/guide.module.css": {
+      "source": "solar",
+      "blob": "790dfcdb845f4beeb857e068a4e9c993a97cc24b"
+    },
+    "app/solar/guide/page.tsx": {
+      "source": "solar",
+      "blob": "2c47dadbe5bc9a0830bf00bb79fca5bbc632aca0"
+    },
+    "app/solar/page.tsx": {
+      "source": "solar",
+      "blob": "b3b4169f2c1a8d5b6ebdca369778171f9b766832"
+    },
+    "docs/energy-advisor-intake-handoff-20261118.md": {
+      "source": "solar",
+      "blob": "dde0f8a07ea22cb8321a20e30adae5b3071c6497"
+    },
+    "docs/solar-regulatory-guide-and-integration-2026-11-24.md": {
+      "source": "solar",
+      "blob": "e882efee2b02afeadf26e788c944addd565adcb1"
+    },
+    "public/solar-regulation-2026.v1.json": {
+      "source": "solar",
+      "blob": "d2576e3ed0098eb091f9df8b767b0e9503d2f6a8"
+    },
+    "scripts/solar-guide-contract.test.mjs": {
+      "source": "solar",
+      "blob": "fe345d9dc053426043fede7aa34eded4808f3644"
+    },
+    "app/robots.ts": {
+      "source": "discovery",
+      "blob": "d34122b5fdccb42ca8aab575b14c114db0f31948"
+    },
+    "docs/AI_DISCOVERY_MOBILE_SERVICE_2026-11-10.md": {
+      "source": "discovery",
+      "blob": "a4cf1195a2eaf5946765bec689722fc83fd471a2"
+    },
+    "docs/checkpoints/2026-11-10-ai-discovery-source-test.md": {
+      "source": "discovery",
+      "blob": "e65585e56e56e4e948ddae8da842a02b0bde9ffc"
+    },
+    "scripts/check-ai-discovery.mjs": {
+      "source": "discovery",
+      "blob": "2185f42fac2ac62f9b77ec4503e3f88759d6d4eb"
+    }
+  },
+  "reconciledFiles": [
+    "app/page.tsx",
+    "app/layout.tsx",
+    "app/sitemap.ts"
+  ],
+  "excluded": [
+    "PR #6/#11 intelligence preview"
+  ],
+  "checks": 25
+}

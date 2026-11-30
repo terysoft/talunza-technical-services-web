@@ -1,0 +1,1 @@
+export function surveyRequirements(service:string):{service:string;state:'SURVEY_PROPOSAL_ONLY';evidence:string[];next:string[];authorities:{job:'Works';equipment:'Procurement';commercial:'Business';site_evidence:'Capture'};price:null};
