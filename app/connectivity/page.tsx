@@ -154,6 +154,7 @@ export default function Page() {
             <div className="actions">
               <a className="primary" href={siteSurvey}>Build my setup</a>
               <a className="secondary" href="tel:+263777323918">Call Talunza</a>
+              <a className="secondary" href="./infrastructure/">Servers &amp; resilient infrastructure</a>
             </div>
             <div className="trustRow"><span>One named package</span><span>Installed pricing</span><span>Starlink-first</span><span>Expandable later</span></div>
           </div>
