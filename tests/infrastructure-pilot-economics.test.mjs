@@ -10,3 +10,9 @@ function tests(assert){
  return cases.length+6;
 }
 test('synthetic pilot economics',()=>assert.equal(tests(assert.ok),13));
+
+test('large allowed values use exact cent rounding',()=>{
+ const r=pilotEconomics({mode:"SYNTHETIC_ONLY",labourMinutes:99999997,labourCentsPerHour:99999973,travelCents:0,materialsCents:0,specialistCents:0,otherDirectCents:0,feeCents:0});
+ assert.equal(r.directCents,166666616666669);
+ assert.equal(r.contributionCents,-166666616666669);
+});
