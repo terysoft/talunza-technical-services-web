@@ -26,3 +26,13 @@ function runCases(assert){
  return cases.length+invalid.length+1;
 }
 test('infrastructure screening and enquiry cases',()=>{assert.equal(runCases(assert.ok),24)});
+
+test('known absent equipment is distinct from unknown equipment',()=>{
+ const seed={load_w:49,autonomy_h:1,efficiency:.7,usable_fraction:.7,battery_wh:100,ups_continuous_w:49,backup_test:true,ventilation_review:true,electrical_signoff:true,network_failover_test:true};
+ assert.equal(assess(seed).status,'SCREEN_COMPLETE_NOT_CERTIFIED');
+ assert.equal(assess({...seed,battery_wh:99.99}).status,'BLOCKED');
+ assert.equal(assess({...seed,battery_wh:0}).status,'BLOCKED');
+ assert.equal(assess({...seed,ups_continuous_w:0}).status,'BLOCKED');
+ assert.equal(assess({...seed,battery_wh:null}).status,'NEEDS_EVIDENCE');
+ assert.throws(()=>assess({...seed,battery_wh:-1}));
+});

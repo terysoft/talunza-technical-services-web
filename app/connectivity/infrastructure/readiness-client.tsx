@@ -27,10 +27,10 @@ export default function Readiness(){
    const entries=numericFields.map(([key])=>[key,numbers[key]?.trim()?Number(numbers[key]):null]);
    const checks=evidenceFields.map(([key])=>[key,evidence[key]==='yes'?true:evidence[key]==='no'?false:null]);
    setResult(assess(Object.fromEntries([...entries,...checks]) as ScreeningInput));
-  }catch{setError('Enter positive finite numbers and fractions no greater than 1, or leave unknown values blank.');}
+  }catch{setError('Enter positive finite load, hours and fractions no greater than 1. Enter zero for confirmed absent battery or UPS capacity, or leave unknown values blank.');}
  }
  return <section className="section" aria-labelledby="readiness-title">
-  <div className="sectionHead"><h2 id="readiness-title">Screen your infrastructure needs</h2><p>Optional local calculation. Leave unknown values blank. Evidence answers are self-reported, not verified. No personal details or credentials are needed.</p></div>
+  <div className="sectionHead"><h2 id="readiness-title">Screen your infrastructure needs</h2><p>Optional local calculation. Leave unknown values blank; enter zero for confirmed absent battery or UPS capacity. Evidence answers are self-reported, not verified. No personal details or credentials are needed.</p></div>
   <div className="serviceGrid">
    {numericFields.map(([key,label])=><label className="serviceCard" key={key}>{label}<input style={{display:'block',width:'100%',marginTop:8}} type="number" step="any" min="0" value={numbers[key]??''} onChange={e=>{setNumbers({...numbers,[key]:e.target.value});setResult(null);setError('')}} /></label>)}
    {evidenceFields.map(([key,label])=><label className="serviceCard" key={key}>{label}<select style={{display:'block',width:'100%',marginTop:8}} value={evidence[key]??''} onChange={e=>{setEvidence({...evidence,[key]:e.target.value});setResult(null);setError('')}}><option value="">Unknown / not assessed</option><option value="yes">Reported passed</option><option value="no">Reported failed</option></select></label>)}
