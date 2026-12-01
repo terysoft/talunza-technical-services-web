@@ -26,8 +26,8 @@ export default function Readiness(){
   try {
    const entries=numericFields.map(([key])=>[key,numbers[key]?.trim()?Number(numbers[key]):null]);
    const checks=evidenceFields.map(([key])=>[key,evidence[key]==='yes'?true:evidence[key]==='no'?false:null]);
-   setResult(assess(Object.fromEntries([...entries,...checks]) as ScreeningInput));
-  }catch{setError('Enter positive finite load, hours and fractions no greater than 1. Enter zero for confirmed absent battery or UPS capacity, or leave unknown values blank.');}
+   setResult(assess(Object.fromEntries([...entries,...checks]) as unknown as ScreeningInput));
+  }catch{setError('Enter positive finite load and backup hours. Enter efficiency and usable fraction above zero and at most 1. Enter zero for confirmed absent battery or UPS capacity, or leave unknown values blank.');}
  }
  return <section className="section" aria-labelledby="readiness-title">
   <div className="sectionHead"><h2 id="readiness-title">Screen your infrastructure needs</h2><p>Optional local calculation. Leave unknown values blank; enter zero for confirmed absent battery or UPS capacity. Evidence answers are self-reported, not verified. No personal details or credentials are needed.</p></div>

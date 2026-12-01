@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "talunza-technical-solar-regulations-2026",
   "documentType": "PUBLIC_EDUCATIONAL_SOURCE_MANIFEST",
   "status": "DRAFT_NOT_LIVE",
-  "asOf": "2026-11-24",
+  "asOf": "2026-12-01",
   "jurisdiction": "ZW",
   "publisher": "TALUNZA Technical Services",
   "governmentAffiliation": false,
@@ -27,7 +27,7 @@
       "id": "ZIMLII_INDEX",
       "kind": "LEGAL_INDEX",
       "url": "https://zimlii.org/",
-      "description": "Lists SI 187 of 2026 published 20 November 2026; full final text not reviewed"
+      "description": "Index lists SI 187; primary copy separately referenced."
     },
     {
       "id": "HERALD_2026_11_24",
@@ -40,42 +40,52 @@
       "kind": "PRIMARY_LAW_FROM_USER_UPLOAD",
       "url": null,
       "description": "SI 126/2026 §§3–6, PDF pages 1–2, available in founder-supplied research upload; not distributed from this website"
+    },
+    {
+      "id": "SI187_GAZETTE",
+      "kind": "PRIMARY_LAW_COPY",
+      "url": "https://zilslib.co.zw/wp-content/uploads/2026/11/S.I.-187-of-2026-Energy-Regulatory-Solar-Products-and-Installation-Regulations-2026-nom.pdf",
+      "description": "Government Gazette supplement dated 20 November 2026, selected provisions and schedules cross-checked 1 December 2026; ZILS-hosted copy, no independent legal sign-off"
     }
   ],
   "claims": [
     {
       "id": "SI187_EXISTENCE",
       "kind": "LEGAL_IDENTITY",
-      "status": "INDEX_CONFIRMED",
-      "statement": "SI 187 of 2026 titled Energy Regulatory (Solar Products and Installation) Regulations was published on 20 November 2026",
+      "status": "LEGAL_IDENTITY_PRIMARY_SOURCE_CHECKED",
+      "statement": "Publication dated 20 November 2026; Gazette pages 2239–2254.",
       "sources": [
+        "SI187_GAZETTE",
         "ZIMLII_INDEX"
       ]
     },
     {
       "id": "SI187_TRANSITION",
       "kind": "IMPLEMENTATION_TIMING",
-      "status": "SECONDARY_REPORTED_PENDING_FULL_GAZETTE",
-      "statement": "Six months after publication reported, giving a derived target around 20 May 2027; verify actual commencement",
+      "status": "PRIMARY_TEXT_CHECKED",
+      "statement": "Section 1(2): commencement six months from publication; derived date 20 May 2027. Confirm applicable amendments and implementation.",
       "sources": [
+        "SI187_GAZETTE",
         "HERALD_2026_11_24"
       ]
     },
     {
       "id": "SI187_WARRANTY_MINIMA",
       "kind": "CONSUMER_WARRANTY",
-      "status": "SECONDARY_REPORTED_PENDING_FULL_GAZETTE",
-      "statement": "Reported minima: 10 years solar modules; 5 years lithium batteries and solar water heaters; 2 years inverters, charge controllers and home solar kits; 1 year lead-acid batteries",
+      "status": "PRIMARY_TEXT_CHECKED",
+      "statement": "Section 10 and Ninth Schedule: PV modules 10 years; lithium-ion batteries and solar water heaters 5; controllers, inverters and consumer devices/pico solar products and home system kits 2; lead-acid 1. Applies subject to commencement and applicability.",
       "sources": [
+        "SI187_GAZETTE",
         "HERALD_2026_11_24"
       ]
     },
     {
       "id": "SI187_INSTALLER_TIERS",
       "kind": "INSTALLER_CREDENTIAL",
-      "status": "SECONDARY_REPORTED_PENDING_FULL_GAZETTE",
-      "statement": "Reported solar technician licence tiers ST1 to ST4; exact eligibility and lawful work scope unverified",
+      "status": "PRIMARY_TEXT_CHECKED",
+      "statement": "Sections 8–9 and Fifth to Seventh Schedules: ST1–ST4, qualification and experience evidence, application and fees. No individual eligibility or permission decision.",
       "sources": [
+        "SI187_GAZETTE",
         "HERALD_2026_11_24"
       ]
     },
@@ -95,6 +105,15 @@
       "statement": "Model registration information may be checked via ZERA; a model-level match does not authenticate a particular physical unit",
       "sources": [
         "ZERA_PORTAL"
+      ]
+    },
+    {
+      "id": "SI187_INSTALLATION_RECORDS",
+      "kind": "INSTALLATION_HANDOVER",
+      "status": "PRIMARY_TEXT_CHECKED",
+      "statement": "Section 8 specifies client-signed completion certificate, client copy and installation notifications. Section 9 specifies 24-month practising licence and annual returns.",
+      "sources": [
+        "SI187_GAZETTE"
       ]
     }
   ],

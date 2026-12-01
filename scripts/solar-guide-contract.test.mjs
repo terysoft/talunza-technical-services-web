@@ -15,9 +15,9 @@ test('solar guide remains accessible from the existing assessment page', () => {
 test('guide preserves official, reported and planned boundaries', () => {
   const guide = source('app/solar/guide/page.tsx');
   for (const phrase of [
-    'Last researched: 24 November 2026',
-    'not yet been independently reviewed',
-    'reported regulatory figures awaiting direct final-gazette cross-check',
+    'Primary-source cross-check: 1 December 2026',
+    'not independent legal approval',
+    'Ninth Schedule',
     'not a current licence',
     'planned or under source-level development',
     'not an application portal or an official register',
@@ -50,4 +50,15 @@ test('guide is scoped and mobile CSS has narrow-breakpoint support', () => {
   assert.match(guide, /import styles from '\.\/guide\.module\.css'/);
   assert.match(css, /@media\(max-width:560px\)/);
   assert.match(css, /focus-visible/);
+});
+
+test('primary-source claims remain educational and commencement scoped',()=>{
+ const m=JSON.parse(source('public/solar-regulation-2026.v1.json'));
+ assert.equal(m.status,'DRAFT_NOT_LIVE');
+ assert.equal(m.asOf,'2026-12-01');
+ const s=m.sources.find(x=>x.id==='SI187_GAZETTE');
+ assert.equal(s.kind,'PRIMARY_LAW_COPY');
+ for(const c of m.claims.filter(x=>x.id.startsWith('SI187_')))assert.ok(c.sources.includes(s.id));
+ assert.match(source('app/solar/guide/page.tsx'),/20 May 2027/);
+ assert.match(source('app/solar/guide/page.tsx'),/once the regulations commence/);
 });
