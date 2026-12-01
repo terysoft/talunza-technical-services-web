@@ -1,0 +1,1 @@
+export function estimateBatteryRuntime(input: {voltage:number;capacityAh:number;usableFraction:number;efficiency:number;loadWatts:number}): {status:'INVALID_INPUT'} | {status:'PLANNING_ESTIMATE';formulaVersion:string;nominalWh:number;usableDcWh:number;deliveredAcWh:number;runtimeHours:number};
