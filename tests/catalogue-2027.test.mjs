@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const c=JSON.parse(read('app/catalogue/capabilities.json'));const rows=c.groups.flatMap(g=>g.services);
+test('all 102 research entries have unique ordered stable research references',()=>{assert.equal(rows.length,102);assert.deepEqual(rows.map(x=>x.id),Array.from({length:102},(_,i)=>'TS-'+String(i+1).padStart(3,'0')));assert.equal(new Set(rows.map(x=>x.name)).size,102)});
+test('every entry carries explicit non-operational status and no prices',()=>{for(const r of rows){assert.ok(Object.hasOwn(c.statusPolicy,r.status));assert.doesNotMatch(r.name,/US\$|USD\s*\d|\$\d/)}assert.equal(rows[49].status,'not-offered');assert.equal(rows[79].status,'not-offered');assert.equal(rows[94].status,'not-offered')});
+test('legacy service journeys, catalogue navigation and canonical preserved',()=>{assert.equal(c.existingEnquiryPaths.length,9);assert.match(read('app/page.tsx'),/href="\/technical\/catalogue\/"/);assert.match(read('app/sitemap.ts'),/'\/catalogue'/);assert.match(read('app/catalogue/page.tsx'),/https:\/\/talunza\.co\.zw\/technical\/catalogue\//)});

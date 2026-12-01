@@ -1,5 +1,5 @@
 const whatsappBase = 'https://wa.me/263777323918';
-const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? '/talunza-technical-services-web';
+const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? '/technical';
 
 const serviceGroups = [
   {
@@ -110,6 +110,7 @@ export default function HomePage() {
         </a>
         <nav aria-label="Primary navigation">
           <a href="#services">Services</a>
+          <a href="/technical/catalogue/">2027 capabilities</a>
           <a href="/technical/incubators/">Incubators</a>
           <a href="#process">How it works</a>
           <a href="#coverage">Coverage</a>

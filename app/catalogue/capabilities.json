@@ -1,0 +1,603 @@
+{
+  "version": "2027.1-source-candidate",
+  "statusPolicy": {
+    "assessment": "Request assessment — scope, personnel and suitability confirmed before work",
+    "specialist": "Project-specific — qualified specialist, equipment and permissions must be confirmed",
+    "vision": "End-state vision — in development, not a working service",
+    "not-offered": "Not currently offered — no booking or delivery promise"
+  },
+  "groups": [
+    {
+      "title": "Power & Electrical",
+      "services": [
+        {
+          "id": "TS-001",
+          "name": "Electrical installation readiness and remediation",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-002",
+          "name": "Electrical thermal imaging inspections",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-003",
+          "name": "Power factor assessment and capacitor bank servicing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-004",
+          "name": "Voltage disturbance and harmonic logging",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-005",
+          "name": "Earthing, bonding and lightning protection checks",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-006",
+          "name": "Commercial solar and battery storage",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-007",
+          "name": "PV performance and string diagnostics",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-008",
+          "name": "Battery management system diagnostics",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-009",
+          "name": "Inverter and generator integration",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-010",
+          "name": "Generator load testing and maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-011",
+          "name": "Automatic transfer switch servicing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-012",
+          "name": "Energy submetering and allocation",
+          "status": "vision"
+        },
+        {
+          "id": "TS-013",
+          "name": "Surge protection assessment and retrofit",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-014",
+          "name": "Motor control centre refurbishment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-015",
+          "name": "Workplace appliance safety checks",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-016",
+          "name": "Solar street and perimeter lighting",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-017",
+          "name": "Emergency and exit lighting assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-018",
+          "name": "Underground cable fault location and repair",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Industrial controls & instrumentation",
+      "services": [
+        {
+          "id": "TS-019",
+          "name": "Variable speed drive assessment and commissioning",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-020",
+          "name": "Soft starter and bypass contactor support",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-021",
+          "name": "Motor circuit and insulation testing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-022",
+          "name": "PLC diagnostic and program backup",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-023",
+          "name": "Control panel modernization",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-024",
+          "name": "Level, pressure, flow and temperature sensors",
+          "status": "vision"
+        },
+        {
+          "id": "TS-025",
+          "name": "Instrumentation loop checking and calibration coordination",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-026",
+          "name": "Tank level automation",
+          "status": "vision"
+        },
+        {
+          "id": "TS-027",
+          "name": "Pump phase failure and dry-run protection",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-028",
+          "name": "Weighing system diagnostics and integration",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-029",
+          "name": "Actuator maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-030",
+          "name": "Control cabinet cooling and dust protection",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Water & Agricultural Technology",
+      "services": [
+        {
+          "id": "TS-031",
+          "name": "Borehole solarization and hybrid pumping",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-032",
+          "name": "Pump extraction and overhaul coordination",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-033",
+          "name": "Pump performance and system assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-034",
+          "name": "Centre pivot electrical servicing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-035",
+          "name": "Fertigation controls",
+          "status": "vision"
+        },
+        {
+          "id": "TS-036",
+          "name": "Water quality monitoring and dosing assessment",
+          "status": "vision"
+        },
+        {
+          "id": "TS-037",
+          "name": "Solar water heating and hot water systems",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-038",
+          "name": "Poultry house environmental controls",
+          "status": "vision"
+        },
+        {
+          "id": "TS-039",
+          "name": "Livestock fencing and energizer support",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-040",
+          "name": "Crop moisture and silo monitoring",
+          "status": "vision"
+        },
+        {
+          "id": "TS-041",
+          "name": "Small agro-processing equipment maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-042",
+          "name": "Agricultural machinery electrical diagnostics",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-043",
+          "name": "Water level and abstraction monitoring",
+          "status": "vision"
+        },
+        {
+          "id": "TS-044",
+          "name": "Rainwater and greywater pumping",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Cooling & Environmental Systems",
+      "services": [
+        {
+          "id": "TS-045",
+          "name": "Cold room and freezer preventive maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-046",
+          "name": "Cold-chain temperature logging and alerts",
+          "status": "vision"
+        },
+        {
+          "id": "TS-047",
+          "name": "Condenser cleaning and airflow assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-048",
+          "name": "Refrigerant leak and recovery specialist services",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-049",
+          "name": "HVAC installation and servicing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-050",
+          "name": "Medical cold-chain specialist referral",
+          "status": "not-offered"
+        },
+        {
+          "id": "TS-051",
+          "name": "Commercial kitchen and ice machine refrigeration",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-052",
+          "name": "Cold room seals and insulation",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-053",
+          "name": "Evaporative cooling assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-054",
+          "name": "Packhouse refrigeration controls",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Fabrication & Mechanical Reliability",
+      "services": [
+        {
+          "id": "TS-055",
+          "name": "Precision shaft alignment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-056",
+          "name": "Vibration and bearing condition assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-057",
+          "name": "Compressed air and other leak diagnostics",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-058",
+          "name": "Lubrication and oil sampling coordination",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-059",
+          "name": "Bearing and mechanical seal replacement",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-060",
+          "name": "Hydraulic hose and cylinder specialist support",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-061",
+          "name": "Compressor and air dryer maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-062",
+          "name": "Custom solar mounts and equipment enclosures",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-063",
+          "name": "Corrosion protection and refurbishment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-064",
+          "name": "Fleet auto-electrical diagnostics",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-065",
+          "name": "Fleet tracking and fuel monitoring",
+          "status": "vision"
+        },
+        {
+          "id": "TS-066",
+          "name": "Workshop equipment servicing",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-067",
+          "name": "Conveyor and drive maintenance",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-068",
+          "name": "Equipment refurbishment and reconditioning",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Connectivity, Digital Systems & Security",
+      "services": [
+        {
+          "id": "TS-069",
+          "name": "Structured network cabling and testing",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-070",
+          "name": "Multi-WAN connectivity and failover",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-071",
+          "name": "Long-distance wireless links",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-072",
+          "name": "Wi-Fi coverage assessment",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-073",
+          "name": "Server rooms, racks, cooling and backup power",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-074",
+          "name": "Managed IT and endpoint maintenance",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-075",
+          "name": "Local and cloud backup and recovery",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-076",
+          "name": "Data protection technical readiness",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-077",
+          "name": "CCTV and perimeter assessment",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-078",
+          "name": "Access control and attendance integration",
+          "status": "vision"
+        },
+        {
+          "id": "TS-079",
+          "name": "Off-grid remote site power and monitoring",
+          "status": "vision"
+        },
+        {
+          "id": "TS-080",
+          "name": "Licensed response provider referral",
+          "status": "not-offered"
+        },
+        {
+          "id": "TS-081",
+          "name": "VoIP and intercom systems",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-082",
+          "name": "Retail POS and fiscal device support",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-083",
+          "name": "Electronics and inverter board repair",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-084",
+          "name": "Environmental and asset telemetry",
+          "status": "vision"
+        },
+        {
+          "id": "TS-085",
+          "name": "Weather and microclimate logging",
+          "status": "vision"
+        },
+        {
+          "id": "TS-086",
+          "name": "Licensed radio infrastructure support",
+          "status": "specialist"
+        }
+      ]
+    },
+    {
+      "title": "Technical Documentation & Lifecycle Support",
+      "services": [
+        {
+          "id": "TS-087",
+          "name": "As-built documentation and records",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-088",
+          "name": "Equipment passports and asset registers",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-089",
+          "name": "Workplace pre-inspection readiness",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-090",
+          "name": "Pre-purchase and pre-handover assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-091",
+          "name": "Root cause failure investigation",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-092",
+          "name": "Technical procurement and specification review",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-093",
+          "name": "Critical spares planning",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-094",
+          "name": "Preventive maintenance planning",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-095",
+          "name": "Critical infrastructure support concepts",
+          "status": "not-offered"
+        },
+        {
+          "id": "TS-096",
+          "name": "Post-outage recovery planning",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-097",
+          "name": "Operator and maintenance training",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-098",
+          "name": "Energy and fuel efficiency assessment",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-099",
+          "name": "Safe equipment decommissioning coordination",
+          "status": "specialist"
+        },
+        {
+          "id": "TS-100",
+          "name": "Audio-visual and smart classroom infrastructure",
+          "status": "assessment"
+        },
+        {
+          "id": "TS-101",
+          "name": "Integrated remote-site utility systems",
+          "status": "vision"
+        },
+        {
+          "id": "TS-102",
+          "name": "Insurance-related condition reports",
+          "status": "not-offered"
+        }
+      ]
+    }
+  ],
+  "existingEnquiryPaths": [
+    {
+      "id": "L-01",
+      "name": "House tubing, wiring and electrical fault diagnosis",
+      "path": "/technical/electrical/"
+    },
+    {
+      "id": "L-02",
+      "name": "Home solar, inverter and battery support",
+      "path": "/technical/solar/"
+    },
+    {
+      "id": "L-03",
+      "name": "Satellite TV installation and realignment",
+      "path": "/technical/connectivity/"
+    },
+    {
+      "id": "L-04",
+      "name": "Computer diagnosis, Windows recovery and upgrades",
+      "path": "/technical/computers-software/"
+    },
+    {
+      "id": "L-05",
+      "name": "Domestic appliance and small equipment enquiries",
+      "path": "/technical/computers-software/"
+    },
+    {
+      "id": "L-06",
+      "name": "Custom poultry incubators and controls",
+      "path": "/technical/incubators/"
+    },
+    {
+      "id": "L-07",
+      "name": "Welding, steel furniture, stands and brackets",
+      "path": "/technical/"
+    },
+    {
+      "id": "L-08",
+      "name": "CCTV, electric fencing and security enquiries",
+      "path": "/technical/security/"
+    },
+    {
+      "id": "L-09",
+      "name": "Starlink, home Wi-Fi and business networks",
+      "path": "/technical/connectivity/"
+    }
+  ]
+}
