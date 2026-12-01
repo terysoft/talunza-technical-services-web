@@ -81,7 +81,7 @@ export default function SolarAssessmentPage() {
           <textarea id="energy-existing" value={existing} maxLength={180} rows={2} placeholder="Make, model, voltage and known faults — or 'none'" onChange={(event) => setExisting(event.target.value)} style={field} />
 
           <label htmlFor="energy-budget" style={label}>Optional equipment budget</label>
-          <input id="energy-budget" value={budget} maxLength={80} placeholder="Example: US$500–800, or not yet decided" onChange={(event) => setBudget(event.target.value)} style={field} />
+          <input id="energy-budget" value={budget} maxLength={80} placeholder="Your budget range, or not yet decided" onChange={(event) => setBudget(event.target.value)} style={field} />
 
           <label htmlFor="energy-callback" style={label}>Preferred name or callback number (optional)</label>
           <input id="energy-callback" value={contact} maxLength={120} autoComplete="name" placeholder="Only if you want us to call back" onChange={(event) => setContact(event.target.value)} style={field} />

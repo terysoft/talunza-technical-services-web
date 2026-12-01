@@ -7,7 +7,6 @@ export const metadata: Metadata = {
 };
 
 const phone = '263777323918';
-const starlinkSourcePrice = 300;
 const wa = (text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
 type Package = {
@@ -17,7 +16,6 @@ type Package = {
   name: string;
   shortName: string;
   problem: string;
-  price: number;
   detail: string;
   best: string;
   source: 'starlink' | 'lte' | 'source';
@@ -31,8 +29,7 @@ const packages: Package[] = [
     name: 'TALUNZA STARLINK BASE',
     shortName: 'Starlink Base',
     problem: 'No internet source yet? Start here.',
-    price: 300,
-    detail: 'Starlink kit supply plus standard installation and setup. Ethernet cable beyond the standard setup is charged at US$0.70 per metre. Starlink service subscription is separate.',
+    detail: 'Starlink kit supply plus standard installation and setup. Additional cabling is assessed and quoted separately. Starlink service subscription is separate.',
     best: 'Homes · bars · schools · farms · lodges',
     source: 'source',
   },
@@ -43,7 +40,6 @@ const packages: Package[] = [
     name: 'TALUNZA HOME',
     shortName: 'Home',
     problem: 'Starlink works, but Wi-Fi dies in bedrooms, back rooms or outside.',
-    price: 112,
     detail: 'Mesh Wi-Fi sized to the building so the internet reaches the rooms where people actually use it.',
     best: 'Homes · offices · small lodges',
     source: 'starlink',
@@ -55,7 +51,6 @@ const packages: Package[] = [
     name: 'TALUNZA BUSINESS',
     shortName: 'Business',
     problem: 'Give customers and staff reliable Wi-Fi beyond the Starlink router.',
-    price: 237,
     detail: 'Outdoor Wi-Fi, PoE, cabling, mounting and configuration for bars, shops and local business centres.',
     best: 'Bars · shops · yards · business centres',
     source: 'starlink',
@@ -67,7 +62,6 @@ const packages: Package[] = [
     name: 'TALUNZA HOTSPOT',
     shortName: 'Hotspot',
     problem: 'Turn Starlink into controlled customer Wi-Fi instead of sharing one password.',
-    price: 268,
     detail: 'Managed hotspot with captive portal and voucher-ready access. Time, data and user rules can be configured for the site.',
     best: 'Bars · markets · lodges · public hotspots',
     source: 'starlink',
@@ -79,7 +73,6 @@ const packages: Package[] = [
     name: 'TALUNZA SIGNAL',
     shortName: 'Signal',
     problem: 'No Starlink? Use a distant mobile network where usable LTE exists.',
-    price: 467,
     detail: 'Directional LTE equipment is aligned toward the usable network, then local Wi-Fi is distributed at the property. This is an alternative source, not a Starlink add-on.',
     best: 'Farms · schools · rural homes · shops',
     source: 'lte',
@@ -91,7 +84,6 @@ const packages: Package[] = [
     name: 'TALUNZA SCHOOL',
     shortName: 'School',
     problem: 'One Starlink router cannot properly serve staff, students and guests across a school.',
-    price: 559,
     detail: 'Managed access points, PoE switching, cabling and separated Wi-Fi for staff, students and guests. Voucher and usage controls can be added.',
     best: 'Primary schools · training centres · churches',
     source: 'starlink',
@@ -103,7 +95,6 @@ const packages: Package[] = [
     name: 'TALUNZA LINK',
     shortName: 'Link',
     problem: 'Starlink is available at one point, but the people who need it are far away.',
-    price: 697,
     detail: 'A surveyed point-to-point wireless bridge carries the Starlink connection between sites. Line-of-sight and interference are checked before quotation.',
     best: 'Schools · farms · compounds · remote shops',
     source: 'starlink',
@@ -115,7 +106,6 @@ const packages: Package[] = [
     name: 'TALUNZA REMOTE',
     shortName: 'Remote',
     problem: 'Carry Starlink to a distant point, then create useful Wi-Fi when it arrives.',
-    price: 849,
     detail: 'Long-distance bridge plus a managed access point at the receiving site — useful for a school, shop, village point or remote business.',
     best: 'Remote schools · villages · growth points',
     source: 'starlink',
@@ -127,20 +117,15 @@ const packages: Package[] = [
     name: 'TALUNZA CAMPUS',
     shortName: 'Campus',
     problem: 'A larger school needs Starlink distributed across several busy buildings and outdoor areas.',
-    price: 968,
     detail: 'Higher-capacity managed Wi-Fi, outdoor coverage, PoE switching, staff/student separation and a growth path for more buildings.',
     best: 'Secondary · boarding · multi-building schools',
     source: 'starlink',
   },
 ];
 
-function money(n: number) {
-  return `US$${n.toLocaleString('en-US')}`;
-}
-
 export default function Page() {
   const siteSurvey = wa('Hello Talunza. I need a Talunza Connect site survey. Location: ____. Do I already have Starlink? YES/NO. Problem: ____. Approximate distance/area: ____.');
-  const starlinkOrder = wa('Hello Talunza. I want TALUNZA STARLINK BASE. Location: ____. I want to pay: CASH / US$120 DEPOSIT + 6 x US$30. Ethernet cable needed: ____ metres.');
+  const starlinkOrder = wa('Hello Talunza. I want TALUNZA STARLINK BASE. Location: ____. Preferred payment method: ____. Ethernet cable needed: ____ metres. Please confirm availability and quotation.');
 
   return (
     <main>
@@ -156,11 +141,11 @@ export default function Page() {
               <a className="secondary" href="tel:+263777323918">Call Talunza</a>
               <a className="secondary" href="./infrastructure/">Servers &amp; resilient infrastructure</a>
             </div>
-            <div className="trustRow"><span>One named package</span><span>Installed pricing</span><span>Starlink-first</span><span>Expandable later</span></div>
+            <div className="trustRow"><span>One named package</span><span>Clear quotations</span><span>Starlink-first</span><span>Expandable later</span></div>
           </div>
           <aside className="heroPanel signalPanel">
             <p>WHAT DO YOU NEED?</p>
-            <a href="#starlink-base"><strong>No Starlink yet</strong><span>Start for US$300 →</span></a>
+            <a href="#starlink-base"><strong>No Starlink yet</strong><span>Request Starlink quote →</span></a>
             <a href="#home"><strong>Cover the whole home</strong><span>Talunza Home →</span></a>
             <a href="#hotspot"><strong>Sell / control Wi-Fi</strong><span>Talunza Hotspot →</span></a>
             <a href="#school"><strong>Connect a school</strong><span>Talunza School →</span></a>
@@ -170,18 +155,18 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="sourceRule" aria-label="Talunza Connect pricing rule">
+      <section className="sourceRule" aria-label="Talunza Connect quotation guide">
         <div>
           <span className="sourceRuleMark">01</span>
           <p><b>Already have working Starlink?</b><br />Choose only the package you need below.</p>
         </div>
         <div>
           <span className="sourceRuleMark">02</span>
-          <p><b>No Starlink kit yet?</b><br />Add <strong>US$300</strong> for Talunza Starlink Base: kit + standard installation.</p>
+          <p><b>No Starlink kit yet?</b><br />Request Talunza Starlink Base: kit supply and standard installation, subject to assessment.</p>
         </div>
         <div>
           <span className="sourceRuleMark">03</span>
-          <p><b>Prefer instalments?</b><br /><strong>US$120 deposit + 6 monthly payments of US$30.</strong> Subject to stock and approval.</p>
+          <p><b>Prefer instalments?</b><br />Ask about available payment options. Subject to stock, terms and approval.</p>
         </div>
       </section>
 
@@ -193,12 +178,11 @@ export default function Page() {
         <div className="sectionHead">
           <p className="eyebrow dark">NAMED PACKAGES · LESS COMPLEXITY</p>
           <h2>Tell us the problem. Pick the package.</h2>
-          <p>Every price below is a starter installed price for that package. For Starlink-based packages, the first price assumes a working Starlink connection is already on site. If there is no Starlink kit, the second price shows the package plus Talunza Starlink Base.</p>
+          <p>Choose the package that matches your problem. We confirm your existing internet source, equipment needs, site conditions and installation scope before giving a quotation. If you need Starlink too, include it in your enquiry.</p>
         </div>
 
         <div className="packageGrid">
           {packages.map((pkg) => {
-            const withStarlink = pkg.source === 'starlink' ? pkg.price + starlinkSourcePrice : null;
             const href = pkg.source === 'source'
               ? starlinkOrder
               : wa(`Hello Talunza. I want ${pkg.name}. Location: ____. I already have Starlink: YES/NO. My problem is: ____.`);
@@ -212,25 +196,25 @@ export default function Page() {
                 {pkg.source === 'source' && (
                   <div className="priceStack">
                     <span>STARLINK SOURCE</span>
-                    <strong>{money(pkg.price)}</strong>
+                    <strong>Request a quote</strong>
                     <small>kit + standard installation</small>
-                    <em>US$120 deposit + 6 × US$30</em>
+                    <em>Ask about available payment options.</em>
                   </div>
                 )}
 
                 {pkg.source === 'starlink' && (
                   <div className="priceStack">
                     <span>IF YOU ALREADY HAVE STARLINK</span>
-                    <strong>{money(pkg.price)}</strong>
+                    <strong>Site-specific quote</strong>
                     <small>package installed</small>
-                    <em>Need Starlink too? From {money(withStarlink!)}</em>
+                    <em>Need Starlink too? Include it in your enquiry.</em>
                   </div>
                 )}
 
                 {pkg.source === 'lte' && (
                   <div className="priceStack">
                     <span>NO STARLINK REQUIRED</span>
-                    <strong>{money(pkg.price)}</strong>
+                    <strong>Survey &amp; quote</strong>
                     <small>LTE signal-recovery setup</small>
                     <em>Network signal must be usable at the surveyed point.</em>
                   </div>
@@ -238,7 +222,7 @@ export default function Page() {
 
                 <p>{pkg.detail}</p>
                 <small className="packageBest">{pkg.best}</small>
-                <a href={href}>{pkg.source === 'source' ? 'Get Starlink →' : `Ask for ${pkg.shortName} →`}</a>
+                <a href={href}>{pkg.source === 'source' ? 'Request Starlink quote →' : `Ask for ${pkg.shortName} →`}</a>
               </article>
             );
           })}
@@ -246,7 +230,7 @@ export default function Page() {
 
         <div className="pricingNote">
           <strong>Simple rule:</strong>
-          <p>Starlink is the source. Talunza Connect packages distribute, control or extend it. Extra poles, unusually long cable runs, transport, civil work, difficult roof access and non-standard hardware are quoted after survey. Additional Starlink Ethernet cable is US$0.70 per metre. Starlink monthly service is paid separately.</p>
+          <p>Starlink is the source. Talunza Connect packages distribute, control or extend it. Extra poles, unusually long cable runs, transport, civil work, difficult roof access and non-standard hardware are quoted after survey. Additional Ethernet cable is included in the quotation where required. Starlink monthly service is paid separately.</p>
         </div>
       </section>
 
