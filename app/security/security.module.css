@@ -112,3 +112,27 @@
 .faqList details[open]{border-color:#9bcbd0;background:#f8fdfd}
 .faqList p{margin:.1rem 0 1.1rem;padding:0 .15rem;font-size:.89rem;color:#4b6673;line-height:1.72}
 .faqList summary:focus-visible{outline:3px solid #12a99b;outline-offset:4px;border-radius:.35rem}
+
+/* Desktop rhythm and narrow-screen safeguards; browser acceptance pending. */
+@media(min-width:1051px){
+  .hero{padding-top:4rem;padding-bottom:4rem;gap:3rem}
+  .hero h1{font-size:clamp(2.8rem,4.7vw,4.7rem)}
+  .section,.darkSection{padding-top:3.8rem;padding-bottom:3.8rem}
+  .sectionHeading{margin-bottom:1.5rem}
+}
+@media(max-width:690px){
+  .header{flex-wrap:wrap;gap:.5rem}
+  .brand{white-space:normal;min-width:0}
+  .nav{margin-left:auto}
+  .nav .navAction,.quickNav a{min-height:44px}
+  .hero{padding:2.75rem 1rem}
+  .hero h1{font-size:clamp(2rem,9vw,3.25rem);overflow-wrap:anywhere}
+  .heroInner,.heroPanel,.builderInputs,.builderOutput{min-width:0;overflow-wrap:anywhere}
+  .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .section{padding:2.75rem 1rem}
+  .goalOption{min-height:44px}
+  .siteSelect{font-size:16px}
+  .finalActions .ghost{white-space:normal;text-align:center}
+  .page section[id]{scroll-margin-top:130px}
+}
+@media(max-width:360px){.brand span{max-width:85px;overflow-wrap:anywhere}.layerFlow{grid-template-columns:1fr}}

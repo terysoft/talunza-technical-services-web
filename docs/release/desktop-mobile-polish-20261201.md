@@ -1,0 +1,7 @@
+# Technical Services desktop polish and mobile defensive hardening
+
+Parent: 9beebc4e5a4b2f6aacfe52a15f8011e4ea7b0a5b (founder laptop: 32/32 tests, clean production build, TypeScript, 11 route exports; desktop visual review limited to recorded pages).
+
+Scope: CSS presentation only; narrower desktop rhythm, 3-column service cards on wide screens, small violet accent, readable light-panel actions, keyboard focus, smaller mobile hero, wrapping grid children, 44px touch targets, 16px mobile inputs, safe-area quick contact and anchor offsets. Security, incubator and regulatory guide styles hardened separately. No pricing, WhatsApp destination, regulatory copy, calculators, authority, dependencies, analytics or API changes. No photographs inserted: no verified field-photo assets were present in the inspected candidate.
+
+Added three source-level regression tests and wired them into the existing local release runner. These tests are not browser acceptance. New source has not been built or visually verified. Founder explicitly deferred browser verification, especially mobile; preserve the known-good parent and do not deploy this branch until accepted. Later: fresh clean worktree, npm ci, node scripts/release-check.mjs, serve static export at /technical/, inspect 320/360/390/768/1024/1440px, keyboard and zoom, navigation, calculator and synthetic enquiry link behavior (do not send real messages). Compare baseline and candidate on desktop; verify footer/quick bar does not obscure controls. No CI or deployment requested.

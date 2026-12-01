@@ -25,3 +25,9 @@
 @media(max-width:850px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.topbar{padding:1rem}}
 @media(max-width:560px){.topbar{font-size:.8rem;flex-wrap:wrap}.three{grid-template-columns:1fr}.hero{padding:3.2rem 1rem}.body{width:calc(100% - 1.3rem);padding-top:1rem}.block{padding:1.2rem;border-radius:.9rem}.actions{display:grid}.cta,.ghost,.ghostLight{width:100%}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important}}
+
+/* Keep regulatory text, sources and tables readable rather than clipping them. */
+.tableWrap{max-width:100%;overscroll-behavior-x:contain}
+.block,.three article,.steps article,.sources li{min-width:0;overflow-wrap:anywhere}
+@media(min-width:961px){.hero{padding-top:3.8rem;padding-bottom:3.8rem}.hero h1{font-size:clamp(2.6rem,4.7vw,4.4rem)}.body{padding-top:2rem}.block{padding:1.8rem}}
+@media(max-width:560px){.hero h1{font-size:clamp(2rem,9vw,3rem)}.topbar a{min-height:44px;display:inline-flex;align-items:center}.block{padding:1rem}.table th,.table td{padding:.7rem .55rem}}

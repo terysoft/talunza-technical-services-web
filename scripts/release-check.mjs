@@ -41,7 +41,7 @@ export function main(root = resolve(fileURLToPath(new URL('..', import.meta.url)
   const tsc = join(root, 'node_modules', 'typescript', 'bin', 'tsc');
   if (!existsSync(next) || !existsSync(tsc)) return fail('Install locked dependencies first with npm ci.');
   const steps = [
-    { name: 'Infrastructure, solar and release-runner tests', args: ['--test', 'tests/infrastructure-readiness.test.mjs', 'tests/infrastructure-survey.test.mjs', 'tests/infrastructure-passport.test.mjs', 'tests/infrastructure-pilot-economics.test.mjs', 'tests/release-check.test.mjs', 'scripts/solar-guide-contract.test.mjs'] },
+    { name: 'Infrastructure, solar and release-runner tests', args: ['--test', 'tests/infrastructure-readiness.test.mjs', 'tests/infrastructure-survey.test.mjs', 'tests/infrastructure-passport.test.mjs', 'tests/infrastructure-pilot-economics.test.mjs', 'tests/release-check.test.mjs', 'scripts/solar-guide-contract.test.mjs', 'tests/responsive-polish.test.mjs'] },
     { name: 'Incubator quote tests', args: ['--experimental-strip-types', '--test', 'tests/incubator-quote.test.mjs'] },
     { name: 'Security source contract', args: ['scripts/security-site-contract.mjs'] },
     { name: 'Discovery source contract', args: ['scripts/check-ai-discovery.mjs'] },

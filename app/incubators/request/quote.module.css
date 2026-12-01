@@ -24,3 +24,10 @@
 .noScriptPanel{border:1px solid #b9d4ed;background:#eef6ff;border-radius:18px;padding:28px;line-height:1.65}
 .noScriptPanel h2{font-size:1.35rem;margin:0 0 10px}
 .noScriptPanel a{color:#0752a8;font-weight:700}
+
+/* Keep form controls usable at narrow widths and avoid oversized desktop gaps. */
+.layout>*{min-width:0}
+.top>*{min-width:0;overflow-wrap:anywhere}
+.field :is(input,select,textarea){max-width:100%;min-width:0;min-height:44px}
+@media(min-width:961px){.intro{padding:36px 0 24px}.form,.aside{padding:24px}.layout{gap:24px}}
+@media(max-width:740px){.page{padding:0 14px 32px}.top{flex-wrap:wrap;gap:12px;padding:16px 0}.form,.aside{padding:16px}.field :is(input,select,textarea){font-size:16px}.submit{min-height:48px;white-space:normal}.intro h1{overflow-wrap:anywhere}.noScriptPanel{padding:18px}}

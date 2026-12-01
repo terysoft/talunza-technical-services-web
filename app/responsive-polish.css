@@ -1,0 +1,93 @@
+/* 2026-12-01: source-only polish; retain service copy, prices and logic. */
+:root{--talunza-violet:#6943a6;--talunza-violet-soft:#eae2f8;--focus-ring:#7950b8}
+main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+.hero :is(a,button):focus-visible,.contactSection a:focus-visible{outline-color:#d6baff}
+.heroGlow{pointer-events:none}
+.heroCopyWrap,.heroGrid>*,.serviceGrid>*,.packageGrid>*,.processGrid>*,.supplyGrid>*,.splitGrid>*,.forgeGrid>*,.coverageGrid>*,.contactSection>*{min-width:0}
+.heroCopy,.sectionHead,.serviceCard,.packageCard,.evidenceBox,.pricingNote,.contactActions,.chips{overflow-wrap:anywhere}
+.actions a,.contactActions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;max-width:100%}
+.supplyGrid .actions .primary{background:#0c2a35;color:#fff;box-shadow:none}
+.supplyGrid .actions .secondary{color:#194356;border-color:#8eabb8;background:#fff}
+.supplyGrid .textLink,.serviceCard>a,.packageCard>a{min-height:44px;display:flex;align-items:center;width:fit-content;max-width:100%}
+.serviceCard,.packageCard{border-top:3px solid #dce6e6}
+.serviceCard:nth-child(3n+2),.packageCard:nth-child(3n+2){border-top-color:var(--talunza-violet-soft)}
+.hero{background:radial-gradient(circle at 8% 10%,rgba(105,67,166,.24),transparent 28rem),radial-gradient(circle at 82% 20%,rgba(69,185,111,.16),transparent 27rem),linear-gradient(145deg,#06131d,#0d2b36 72%,#103a36)}
+.sectionHead .eyebrow.dark,.cardKicker{color:var(--talunza-violet)}
+main section[id]{scroll-margin-top:96px}
+@media(min-width:961px){
+  .siteHeader{padding-inline:max(1.5rem,calc((100% - 1180px)/2));gap:1.25rem}
+  .siteHeader nav{gap:clamp(.7rem,1.4vw,1.25rem)}
+  .heroGrid{min-height:0;padding:clamp(3.5rem,5.8vw,5.8rem) 0;gap:clamp(2rem,4vw,4.5rem)}
+  .hero h1{font-size:clamp(3.15rem,5.4vw,5.65rem);line-height:1.02;max-width:14ch}
+  .heroPanel{padding:1.35rem 1.6rem}
+  .heroProblem{padding:.78rem 0}
+  .trustRow{margin-top:1.6rem}
+  .section{padding:clamp(3.3rem,5.2vw,5.3rem) max(.75rem,1.5vw)}
+  .supplySection{padding-top:0}
+  .sectionHead{margin-bottom:2rem}
+  .sectionHead h2,.supplyGrid h2,.forgeGrid h2,.splitGrid h2{font-size:clamp(2.25rem,3.5vw,3.65rem);line-height:1.08;max-width:22ch}
+  .sectionHead>p:last-child{margin-top:.85rem}
+  .serviceCard,.packageCard{min-height:0;padding:1.6rem;box-shadow:0 12px 34px rgba(7,19,31,.065)}
+  .serviceCard h3,.packageCard h3{font-size:clamp(1.5rem,2.1vw,2.3rem);line-height:1.13;max-width:none}
+  .cardKicker{margin-bottom:1rem}
+  .serviceCard ul{margin:1rem 0 1.25rem}
+  .serviceCard li{padding:.53rem 0}
+  .packageCard h3{margin-top:1rem}
+  .supplyGrid,.forgeGrid,.splitGrid{gap:clamp(2rem,4vw,4rem)}
+  .supplyGrid{padding:2rem}
+  .forgeVisual{min-height:20rem}
+  .processGrid article{padding:1.2rem}
+  .contactSection{padding:3.8rem max(1.5rem,calc((100% - 1180px)/2));align-items:center;grid-template-columns:minmax(0,1fr) minmax(240px,.65fr)}
+  .contactSection h2{font-size:clamp(2.5rem,4.2vw,4.1rem);max-width:17ch;line-height:1.08}
+}
+@media(min-width:1280px){
+  .serviceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:960px){
+  .siteHeader{gap:.5rem}
+  .siteHeader nav{min-width:0;overscroll-behavior-x:contain}
+  .siteHeader nav a{flex-shrink:0;min-height:44px;align-items:center}
+  .siteHeader .navCta{display:inline-flex}
+  main section[id]{scroll-margin-top:150px}
+  .connectivityHero .heroGrid{grid-template-columns:1fr}
+  .heroGrid{gap:2rem}
+  .sectionHead h2,.supplyGrid h2,.forgeGrid h2,.splitGrid h2{line-height:1.08}
+}
+@media(max-width:680px){
+  :root{--shell:min(1180px,calc(100% - 1.5rem))}
+  .siteHeader{padding-inline:.75rem}
+  .heroGrid{padding:2.75rem 0 2.25rem}
+  .hero h1{font-size:clamp(2.15rem,10.2vw,3.8rem);line-height:1.05;max-width:none;overflow-wrap:anywhere}
+  .heroLine{font-size:1.15rem}
+  .heroCopy{font-size:1rem;line-height:1.65}
+  .hero .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .hero .actions a{width:100%}
+  .trustRow{margin-top:1.4rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section{padding:2.75rem .5rem}
+  .supplySection{padding-top:0}
+  .sectionHead{margin-bottom:1.5rem}
+  .sectionHead h2,.supplyGrid h2,.forgeGrid h2,.splitGrid h2{font-size:clamp(1.85rem,8vw,2.8rem)}
+  .serviceCard,.packageCard,.supplyGrid{padding:1.15rem}
+  .serviceCard h3,.packageCard h3{font-size:clamp(1.45rem,6vw,2rem);line-height:1.15}
+  .cardKicker{margin-bottom:.85rem}
+  .serviceCard ul{margin:.85rem 0 1rem}
+  .serviceCard li{padding:.6rem 0}
+  .chips span{max-width:100%;border-radius:1rem}
+  .forgeVisual{min-height:0;padding:.8rem;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .forgeVisual span{min-height:70px;padding:.6rem;overflow-wrap:anywhere}
+  .contactSection{padding:2.75rem 1rem;gap:1.2rem}
+  .contactSection h2{font-size:clamp(2rem,9vw,3.2rem);line-height:1.08;max-width:none}
+  .contactActions{grid-template-columns:minmax(0,1fr)}
+  .mobileBar{height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+  body:has(.mobileBar){padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  body:not(:has(.mobileBar)){padding-bottom:0}
+  main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;max-width:100%;min-width:0;min-height:44px}
+  main :is(button,summary){min-height:44px}
+  .faqList summary{padding:.4rem 0}
+}
+@media(max-width:360px){
+  .trustRow{grid-template-columns:1fr}
+  .signalBand{font-size:.68rem}
+  .heroPanel{padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
