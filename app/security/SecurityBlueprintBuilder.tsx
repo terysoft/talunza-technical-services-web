@@ -37,23 +37,26 @@ export default function SecurityBlueprintBuilder() {
   const [site, setSite] = useState<Site>('Home & family');
   const [chosen, setChosen] = useState<Goal[]>(['Protect the perimeter', 'See and record events', 'Protect during power cuts']);
   const [showPlan, setShowPlan] = useState(false);
+  const [sharePlan, setSharePlan] = useState(false);
 
   const summary = useMemo(() => chosen.map((goal) => recommendations[goal]), [chosen]);
   const message = [
-    'Hello TALUNZA Security. I used the Security Blueprint Builder.',
+    'Hello TALUNZA Security. Please assess this concept and prepare a private quotation.',
+    'Reference: security-blueprint-v1',
     'Property type: ' + site,
     'Priorities: ' + (chosen.length ? chosen.join('; ') : 'Please help me assess my needs'),
     'Preliminary considerations:',
     siteExtras[site],
     ...(summary.length ? summary.map((item, index) => (index + 1) + '. ' + item) : ['Begin with a security site assessment.']),
     'This is an unverified concept, not a quotation or a confirmed installation.',
-    'Please advise on a site assessment. I can share my general area next.',
+    'Please confirm compatible equipment, quantities, installation, privacy requirements and lawful scope. I can share my general area next.',
   ].join('\n');
   const whatsappUrl = 'https://wa.me/263777323918?text=' + encodeURIComponent(message);
 
   function toggle(goal: Goal) {
     setChosen((previous) => previous.includes(goal) ? previous.filter((item) => item !== goal) : [...previous, goal]);
     setShowPlan(false);
+    setSharePlan(false);
   }
 
   return (
@@ -69,7 +72,7 @@ export default function SecurityBlueprintBuilder() {
       <div className={styles.builderMain}>
         <div className={styles.builderInputs}>
           <label className={styles.fieldLabel} htmlFor="security-site">What are you protecting?</label>
-          <select className={styles.siteSelect} id="security-site" value={site} onChange={(event) => { setSite(event.target.value as Site); setShowPlan(false); }}>
+          <select className={styles.siteSelect} id="security-site" value={site} onChange={(event) => { setSite(event.target.value as Site); setShowPlan(false); setSharePlan(false); }}>
             {siteChoices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
           </select>
           <fieldset className={styles.goalFieldset}>
@@ -93,7 +96,9 @@ export default function SecurityBlueprintBuilder() {
               <p>{siteExtras[site]}</p>
               <ul>{(summary.length ? summary : ['Start with a site security assessment and identify essential protection needs.']).map((item) => <li key={item}>{item}</li>)}</ul>
               <p className={styles.disclaimer}>This is a rule-based planning aid, not an AI diagnosis, engineering design, protection guarantee or confirmed availability. TALUNZA checks equipment, law, privacy, staffing and the site before any quotation or work.</p>
-              <a href={whatsappUrl} className={styles.resultLink} target="_blank" rel="noopener noreferrer">Share this preliminary concept with TALUNZA →</a>
+              <details><summary style={{cursor:'pointer',minHeight:48,padding:'.65rem 0'}}>Preview private quotation request</summary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',font:'inherit',fontSize:'.85rem'}}>{message}</pre></details>
+              <label style={{display:'flex',alignItems:'center',gap:'.6rem',minHeight:48}}><input type="checkbox" checked={sharePlan} onChange={event=>setSharePlan(event.target.checked)}/> I choose to share this concept with TALUNZA for assessment and a private quotation.</label>
+              {sharePlan&&<a href={whatsappUrl} className={styles.resultLink} target="_blank" rel="noopener noreferrer">Review and request quotation on WhatsApp →</a>}
             </>
           ) : (
             <>
