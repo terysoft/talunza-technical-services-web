@@ -20,3 +20,24 @@ export function configureNetwork(input) {
  if(remote)gates.push('Verify backhaul and receiving-side power and coverage separately.');
  return {status:'CONCEPT_ONLY',version:'connect-config-v1',roles,preference,gates};
 }
+
+/** Customer-controlled quote handoff; no price, supplier cost or personal details. */
+export function buildNetworkQuoteBrief(input) {
+ const concept=configureNetwork(input);
+ if(concept.status!=='CONCEPT_ONLY')return null;
+ const sourceLabels={'new-starlink':'Need Starlink','existing':'Existing connection','lte':'Assess LTE','unknown':'Not sure'};
+ const accessLabels={'private':'Private network','voucher':'Voucher / controlled access','segmented':'Separate authorised groups'};
+ const coverageLabels={'indoor':'Indoor Wi-Fi','outdoor':'Outdoor Wi-Fi','both':'Indoor and outdoor Wi-Fi','wired':'Wired devices only'};
+ const tierLabels={'economy':'Economy / reuse first','balanced':'Balanced','capacity':'Higher capacity'};
+ return [
+ 'Hello TALUNZA Connect. Please prepare a private quotation after assessment.',
+ 'Reference: connect-config-v1',
+ 'Internet source: '+sourceLabels[input.source],
+ 'Access: '+accessLabels[input.access],
+ 'Coverage: '+coverageLabels[input.coverage],
+ 'Remote link: '+(input.remote?'Yes':'No'),
+ 'Equipment preference: '+tierLabels[input.tier],
+ 'Conceptual network functions: '+concept.roles.map(role=>role.label).join('; '),
+ 'Please confirm exact equipment, installation, transport, availability, compatibility and permitted use.',
+ ].join('\n');
+}
