@@ -1,18 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {configureNetwork} from '../src/domain/connect-config.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('connectivity scenarios resolve existing packages and preserve enquiry flow',()=>{
- const s=read('app/connectivity/ConnectivityFlow.tsx'),p=read('app/connectivity/page.tsx');
- for(const k of ['home','hotspot','school','remote']){
- assert.ok(s.includes("packageId:'"+k+"'"));
- assert.ok(p.includes("id: '"+k+"'"));
+const base={source:'new-starlink',access:'voucher',coverage:'outdoor',remote:false,tier:'economy'};
+test('simple outdoor voucher hotspot requires no separate indoor AP',()=>{
+ const r=configureNetwork(base);
+ assert.equal(r.status,'CONCEPT_ONLY');
+ assert.deepEqual(r.roles.map(x=>x.id),['source','gateway','outdoor','support']);
+ assert.match(r.roles.find(x=>x.id==='gateway').reason,/built-in Wi-Fi is optional/);
+});
+test('all 288 valid requirement combinations preserve role and safety boundaries',()=>{
+ let count=0;
+ for(const source of ['new-starlink','existing','lte','unknown'])for(const access of ['private','voucher','segmented'])for(const coverage of ['indoor','outdoor','both','wired'])for(const remote of [false,true])for(const tier of ['economy','balanced','capacity']){
+ const r=configureNetwork({source,access,coverage,remote,tier});
+ assert.equal(r.status,'CONCEPT_ONLY');
+ const ids=r.roles.map(x=>x.id);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const id of ['source','gateway','support'])assert.ok(ids.includes(id));
+ assert.equal(ids.includes('indoor'),['indoor','both'].includes(coverage));
+ assert.equal(ids.includes('outdoor'),['outdoor','both'].includes(coverage));
+ assert.equal(ids.includes('wired'),coverage==='wired');
+ assert.equal(ids.includes('bridge'),remote);
+ assert.equal(ids.includes('remote'),remote);
+ assert.equal(r.gates.some(x=>x.includes('commercial hotspot permissions')),access==='voucher');
+ assert.ok(r.preference);
+ count++;
  }
+ assert.equal(count,288);
+});
+test('reject invalid or unknown enum values rather than guessing',()=>{
+ for(const bad of [null,{}, {...base,source:'other'},{...base,access:'other'},{...base,coverage:'other'},{...base,remote:'true'},{...base,tier:'other'}])assert.deepEqual(configureNetwork(bad),{status:'INVALID_INPUT'});
+});
+test('presets and contextual links reuse existing packages',()=>{
+ const s=read('app/connectivity/ConnectivityFlow.tsx'),p=read('app/connectivity/page.tsx');
+ for(const k of ['home','hotspot','school','remote'])assert.ok(s.includes("packageId:'"+k+"'"));
+ for(const k of ['home','hotspot','school','remote','business'])assert.ok(p.includes("id: '"+k+"'"));
  assert.equal((p.match(/id: '/g)||[]).length,9);
+ for(const t of ['configureNetwork(requirements)','type="radio"','type="checkbox"','aria-live="polite"','<legend','minHeight:48','not an equipment list','private quotation'])assert.ok(s.toLowerCase().includes(t.toLowerCase()),t);
  assert.ok(p.includes('<ConnectivityFlow />'));
  assert.ok(!p.includes('className="linkDiagram"'));
  assert.ok(p.includes('href="./infrastructure/"'));
  assert.ok(p.includes('const siteSurvey = wa('));
- for(const t of ['type="radio"','aria-live="polite"','<legend','minHeight:48','lawful use','Fresnel clearance','not an equipment list, coverage prediction or live network','Functions may be combined'])assert.ok(s.includes(t),t);
  assert.doesNotMatch(s,/\b(fetch|localStorage|sessionStorage)\b/);
 });
