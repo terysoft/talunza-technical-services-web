@@ -1,3 +1,5 @@
+import catalogue from './catalogue/capabilities.json';
+
 const whatsappBase = 'https://wa.me/263777323918';
 const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? '/technical';
 
@@ -143,6 +145,27 @@ export default function HomePage() {
       </section>
 
       <section className="signalBand" aria-label="Talunza technical service promise"><span>Observe the fault</span><i /><span>Test the cause</span><i /><span>Fix the right thing</span><i /><span>Verify the result</span></section>
+
+      <section className="technicalGateway" aria-labelledby="technical-gateway-title">
+        <div className="technicalGatewayInner">
+          <div className="technicalGatewayIntro">
+            <p className="eyebrow dark">TALUNZA · INTEGRATED TECHNICAL SOLUTIONS</p>
+            <h2 id="technical-gateway-title">Find the right technical capability.</h2>
+            <p>Explore installation, diagnostics, maintenance, automation and equipment support. Our full 2027 direction covers {catalogue.groups.reduce((total, group) => total + group.services.length, 0)} capability ideas across {catalogue.groups.length} disciplines. This is a development roadmap, not a promise that every service is available today.</p>
+            <a className="technicalGatewayAction" href="/technical/catalogue/">Explore the 2027 catalogue →</a>
+          </div>
+          <div className="technicalGatewayGroups">
+            {catalogue.groups.map((group, index) => <a key={group.title} href={'/technical/catalogue/#discipline-' + (index + 1)}><strong>{group.title}</strong><span>{group.services.length} capability ideas →</span></a>)}
+          </div>
+          <div className="technicalGatewayTools" aria-label="Useful technical tools">
+            <a href="/technical/solar/assessment/">Solar and battery assessment</a>
+            <a href="/technical/connectivity/infrastructure/">Infrastructure readiness</a>
+            <a href="/technical/incubators/request/">Incubator requirements</a>
+            <a href="/technical/security/">Security enquiries</a>
+          </div>
+          <p className="technicalGatewayNote">For broader software and AI projects, visit <a href="https://talunza.co.zw/services/#business">TALUNZA digital services</a>. Specialist work requires scope, qualifications, safety and equipment confirmation before quotation.</p>
+        </div>
+      </section>
 
       <section className="section supplySection"><div className="supplyGrid"><div><p className="eyebrow dark">TALUNZA CONNECT</p><h2>Starlink is the source. We make it useful.</h2><p>Named connectivity packages remove the networking guesswork: whole-home Wi-Fi, bars and shops, voucher hotspots, schools, long-distance dead-zone links and remote hubs. If you do not already have Starlink, we assess kit availability, installation requirements and suitable payment options before quoting.</p><a className="textLink" href="/technical/connectivity/">Explore Talunza Connect & request a quote →</a></div><div className="chips equipmentChips"><span>Starlink Base</span><span>Whole-home Wi-Fi</span><span>Business networks</span><span>Managed hotspots</span><span>School networks</span><span>Long-distance links</span></div></div></section>
 

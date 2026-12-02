@@ -1,0 +1,82 @@
+{
+  "source": {
+    "repository": "terysoft/talunza-home",
+    "commit": "f38655aefc14d97565f3178a222b8adbfb0a28c3",
+    "path": "docs/brand/public-design-tokens-2027.json",
+    "blob": "8dc8be606059b1964aacd88fa6c8b53ba24a232a"
+  },
+  "colors": {
+    "navy": "#08295c",
+    "blue": "#1d5fd6",
+    "green": "#08764f",
+    "violet": "#5b46c6",
+    "ink": "#1e293b",
+    "paper": "#f6f9f8",
+    "muted": "#405765",
+    "line": "#d8e0ea",
+    "white": "#ffffff"
+  },
+  "contrastPairs": [
+    {
+      "foreground": "navy",
+      "background": "white",
+      "ratio": 14.17
+    },
+    {
+      "foreground": "navy",
+      "background": "paper",
+      "ratio": 13.38
+    },
+    {
+      "foreground": "blue",
+      "background": "white",
+      "ratio": 5.74
+    },
+    {
+      "foreground": "blue",
+      "background": "paper",
+      "ratio": 5.42
+    },
+    {
+      "foreground": "green",
+      "background": "white",
+      "ratio": 5.65
+    },
+    {
+      "foreground": "green",
+      "background": "paper",
+      "ratio": 5.34
+    },
+    {
+      "foreground": "violet",
+      "background": "white",
+      "ratio": 6.7
+    },
+    {
+      "foreground": "violet",
+      "background": "paper",
+      "ratio": 6.32
+    },
+    {
+      "foreground": "ink",
+      "background": "white",
+      "ratio": 14.63
+    },
+    {
+      "foreground": "ink",
+      "background": "paper",
+      "ratio": 13.81
+    },
+    {
+      "foreground": "muted",
+      "background": "white",
+      "ratio": 7.58
+    },
+    {
+      "foreground": "muted",
+      "background": "paper",
+      "ratio": 7.16
+    }
+  ],
+  "touchTargetCssPx": 48
+}
