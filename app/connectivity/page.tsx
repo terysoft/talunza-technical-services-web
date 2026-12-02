@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ConnectivityFlow from './ConnectivityFlow';
 
 export const metadata: Metadata = {
   title: 'Talunza Connect | Starlink, Wi-Fi, Schools, Hotspots & Dead-Zone Links',
@@ -241,15 +242,7 @@ export default function Page() {
             <h2>One dish can become local infrastructure.</h2>
             <p className="flowLead">Talunza Connect is designed as a system, not a pile of routers. Start with an internet source, cover the immediate site, control who uses it, then extend it to another building or dead zone when the economics make sense.</p>
           </div>
-          <div className="linkDiagram" aria-label="Talunza Connect architecture">
-            <div><b>1</b><strong>SOURCE</strong><span>Starlink Base by default · LTE where appropriate</span></div>
-            <i>↓</i>
-            <div><b>2</b><strong>COVER</strong><span>Home · business · school Wi-Fi</span></div>
-            <i>↓</i>
-            <div><b>3</b><strong>CONTROL</strong><span>Staff · student · guest · voucher access</span></div>
-            <i>↓</i>
-            <div><b>4</b><strong>EXTEND</strong><span>Long-distance links to farms, schools and remote hubs</span></div>
-          </div>
+          <ConnectivityFlow />
         </div>
       </section>
 
