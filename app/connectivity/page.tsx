@@ -4,7 +4,7 @@ import ConnectivityFlow from './ConnectivityFlow';
 export const metadata: Metadata = {
   title: 'Talunza Connect | Starlink, Wi-Fi, Schools, Hotspots & Dead-Zone Links',
   description: 'Starlink-first connectivity packages for homes, bars, schools, farms and remote sites around Chiredzi, Chilonga and the Lowveld.',
-  alternates: { canonical: '/technical/connectivity/' },
+  alternates: { canonical: 'https://talunza.co.zw/technical/connectivity/' },
 };
 
 const phone = '263777323918';

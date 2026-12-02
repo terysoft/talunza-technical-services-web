@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Electrician & Electrical Fault Finding in Chiredzi',
   description: 'Electrical fault finding, tripping faults, wiring, DB work, maintenance and practical electrical support for homes, shops, farms and institutions in Chiredzi and the Lowveld.',
-  alternates: { canonical: '/technical/electrical/' },
+  alternates: { canonical: 'https://talunza.co.zw/technical/electrical/' },
 };
 
 const wa='https://wa.me/263777323918?text=Hello%20Talunza.%20I%20need%20electrical%20help.%20Location%3A%20____.%20Problem%3A%20____.';

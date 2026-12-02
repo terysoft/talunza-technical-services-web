@@ -4,7 +4,7 @@ import styles from './guide.module.css';
 export const metadata: Metadata = {
   title: 'Zimbabwe Solar Rules 2026: Buying, Installation & Warranties',
   description: 'Practical customer guidance on Zimbabwe solar product checks, installer qualifications, gazetted warranty requirements and the November 2026 ZERA regulations. Source cross-check 1 December 2026.',
-  alternates: { canonical: '/technical/solar/guide/' },
+  alternates: { canonical: 'https://talunza.co.zw/technical/solar/guide/' },
 };
 
 const wa = 'https://wa.me/263777323918?text=Hello%20TALUNZA.%20I%20have%20a%20solar%20equipment%20or%20installation%20question.%20My%20area%20is%3A%20____.%20The%20system%20or%20product%20is%3A%20____.';

@@ -1,10 +1,10 @@
 import type { NextConfig } from 'next';
 
-// Dynamic development candidate only. Existing static release branch is retained.
-// Never send this output to the GitHub Pages out/ deployment workflow.
+// Keep the standalone build available for server-side intake.
+// The corporate preview uses an explicitly requested static export.
 const repoBase = process.env.NEXT_PUBLIC_BASE_PATH ?? '/technical';
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  output: process.env.TALUNZA_STATIC_PREVIEW === '1' ? 'export' : 'standalone',
   trailingSlash: true,
   basePath: repoBase,
   images: { unoptimized: true },

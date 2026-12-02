@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import {makeEnquiry} from './readiness.mjs';
 import Readiness from './readiness-client';
 import {surveyRequirements} from './survey.mjs';
-export const metadata:Metadata={title:'Server rooms, resilient networks & infrastructure assessment',description:'Enquire about server rooms, local computing, critical power and infrastructure maintenance in the Lowveld. Site assessment and specialist availability required.',alternates:{canonical:'/technical/connectivity/infrastructure/'}};
+export const metadata:Metadata={title:'Server rooms, resilient networks & infrastructure assessment',description:'Enquire about server rooms, local computing, critical power and infrastructure maintenance in the Lowveld. Site assessment and specialist availability required.',alternates:{canonical:'https://talunza.co.zw/technical/connectivity/infrastructure/'}};
 const services=[
  ['server-network','Server & network infrastructure','Structured cabling, racks, switches and server setup. Scope and compatibility assessed before work.'],
  ['critical-power','Critical power','Solar, UPS and battery backup assessment for important equipment; qualified electrical review required.'],

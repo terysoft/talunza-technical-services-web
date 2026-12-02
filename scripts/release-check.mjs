@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const routes = Object.freeze(['', 'electrical', 'solar', 'solar/assessment', 'solar/guide', 'connectivity', 'connectivity/infrastructure', 'computers-software', 'incubators', 'incubators/request', 'security']);
+export const routes = Object.freeze(['', 'electrical', 'solar', 'solar/assessment', 'solar/guide', 'connectivity', 'connectivity/infrastructure', 'computers-software', 'incubators', 'incubators/request', 'security', 'catalogue']);
 const origin = 'https://talunza.co.zw/technical/';
 export function checkExport(out) {
   const issues = [];
@@ -51,7 +51,7 @@ export function main(root = resolve(fileURLToPath(new URL('..', import.meta.url)
   console.log('Local verification HEAD: ' + head.stdout.trim());
   const outcome = runSteps(steps, step => {
     console.log('\n== ' + step.name + ' ==');
-    return spawnSync(process.execPath, step.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_BASE_PATH: '/technical', NEXT_TELEMETRY_DISABLED: '1' }, windowsHide: true });
+    return spawnSync(process.execPath, step.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_BASE_PATH: '/technical', TALUNZA_STATIC_PREVIEW: '1', NEXT_TELEMETRY_DISABLED: '1' }, windowsHide: true });
   });
   if (!outcome.passed) return fail('Step failed: ' + outcome.results.at(-1).name);
   const issues = checkExport(join(root, 'out'));
