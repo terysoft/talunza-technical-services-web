@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import styles from './security.module.css';
+import {estimateRecording,recordingQuoteLine} from '../../src/domain/recording-storage.mjs';
 
 type Site = 'Home & family' | 'Shop & office' | 'Farm & remote land' | 'School & institution' | 'Industrial & warehouse' | 'Lodge & hospitality';
 type Goal = 'Protect the perimeter' | 'See and record events' | 'Control gates and doors' | 'Protect during power cuts' | 'Connect remote equipment' | 'Detect hazards and faults' | 'Secure devices and networks' | 'Manage multiple sites';
@@ -38,6 +39,14 @@ export default function SecurityBlueprintBuilder() {
   const [chosen, setChosen] = useState<Goal[]>(['Protect the perimeter', 'See and record events', 'Protect during power cuts']);
   const [showPlan, setShowPlan] = useState(false);
   const [sharePlan, setSharePlan] = useState(false);
+  const [cameras,setCameras]=useState('4');
+  const [bitrate,setBitrate]=useState('2');
+  const [days,setDays]=useState('14');
+  const recordingInput={cameras:Number(cameras),mbps:Number(bitrate),days:Number(days)};
+  const needsRecording=chosen.includes('See and record events');
+  const recording=estimateRecording(recordingInput);
+  const recordingLine=needsRecording?recordingQuoteLine(recordingInput):null;
+  const canGenerate=!needsRecording||recordingLine!==null;
 
   const summary = useMemo(() => chosen.map((goal) => recommendations[goal]), [chosen]);
   const message = [
@@ -48,6 +57,7 @@ export default function SecurityBlueprintBuilder() {
     'Preliminary considerations:',
     siteExtras[site],
     ...(summary.length ? summary.map((item, index) => (index + 1) + '. ' + item) : ['Begin with a security site assessment.']),
+    ...(recordingLine?[recordingLine]:[]),
     'This is an unverified concept, not a quotation or a confirmed installation.',
     'Please confirm compatible equipment, quantities, installation, privacy requirements and lawful scope. I can share my general area next.',
   ].join('\n');
@@ -86,7 +96,17 @@ export default function SecurityBlueprintBuilder() {
               ))}
             </div>
           </fieldset>
-          <button type="button" className={styles.generate} onClick={() => setShowPlan(true)} aria-controls="security-blueprint-output">Generate my concept →</button>
+          {needsRecording&&<fieldset className={styles.goalFieldset} style={{minWidth:0}}>
+            <legend className={styles.fieldLabel}>Recording storage assumptions</legend>
+            <p style={{fontSize:'.85rem'}}>Illustrative, not recommended camera count or retention period. Use authorised retention requirements.</p>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,120px),1fr))',gap:'.6rem'}}>
+             {[{label:'Camera count',value:cameras,set:setCameras},{label:'Average Mbps per camera',value:bitrate,set:setBitrate},{label:'Continuous recording days',value:days,set:setDays}].map(f=><label key={f.label} style={{minWidth:0,fontSize:'.85rem',fontWeight:700}}>{f.label}<input type="number" inputMode="decimal" step="any" value={f.value} onChange={e=>{f.set(e.target.value);setShowPlan(false);setSharePlan(false)}} style={{display:'block',width:'100%',minHeight:48,minWidth:0,padding:'.4rem',fontSize:16,border:'1px solid #8397ad',borderRadius:'.4rem',color:'#08295c',background:'#fff'}}/></label>)}
+            </div>
+            <div role="status" style={{margin:'.75rem 0',padding:'.7rem',background:'#edf5f1',borderRadius:'.5rem',color:'#08295c'}}>
+             {recording.status==='PLANNING_ONLY'?<><strong>{recording.planningTb.toLocaleString('en-GB',{maximumFractionDigits:3})} TB planning storage</strong><p style={{fontSize:'.83rem',margin:'.3rem 0'}}>Includes 20% extra over calculated video data. Total assumed stream: {recording.totalMbps} Mbps. Verify recording settings, disk overhead and actual recorder limits.</p></>:<p>Enter 1–64 whole cameras, positive average bitrate up to 32 Mbps and 1–90 whole recording days.</p>}
+            </div>
+          </fieldset>}
+          <button type="button" disabled={!canGenerate} className={styles.generate} onClick={() => setShowPlan(true)} aria-controls="security-blueprint-output">Generate my concept →</button>
         </div>
         <div className={styles.builderOutput} id="security-blueprint-output">
           <p className={styles.previewLabel} role="status" aria-live="polite">{showPlan ? 'YOUR PRELIMINARY SECURITY CONCEPT IS READY' : 'CONCEPT PREVIEW'}</p>
