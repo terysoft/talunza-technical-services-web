@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {configureNetwork} from '../src/domain/connect-config.mjs';
+import {configureNetwork,buildNetworkQuoteBrief} from '../src/domain/connect-config.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const base={source:'new-starlink',access:'voucher',coverage:'outdoor',remote:false,tier:'economy'};
 test('simple outdoor voucher hotspot requires no separate indoor AP',()=>{
@@ -43,4 +43,17 @@ test('presets and contextual links reuse existing packages',()=>{
  assert.ok(p.includes('href="./infrastructure/"'));
  assert.ok(p.includes('const siteSurvey = wa('));
  assert.doesNotMatch(s,/\b(fetch|localStorage|sessionStorage)\b/);
+});
+
+test('quote brief reflects every selected requirement and cannot leak supplier costs',()=>{
+ const sample={source:'new-starlink',access:'voucher',coverage:'outdoor',remote:true,tier:'economy'};
+ const brief=buildNetworkQuoteBrief(sample);
+ for(const expected of ['Need Starlink','Voucher / controlled access','Outdoor Wi-Fi','Remote link: Yes','Economy / reuse first','private quotation','Point-to-point backhaul role'])assert.ok(brief.includes(expected),expected);
+ assert.equal(buildNetworkQuoteBrief({...sample,tier:'invalid'}),null);
+ assert.doesNotMatch(brief,/\$|USD|vectraops|dealer|markup|margin/i);
+ const ui=read('app/connectivity/ConnectivityFlow.tsx');
+ assert.ok(ui.includes('setShareBrief(false)'));
+ assert.ok(ui.includes('shareBrief&&<a href='));
+ assert.ok(ui.includes('encodeURIComponent(brief)'));
+ assert.ok(ui.includes('Nothing is sent automatically'));
 });
