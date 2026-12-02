@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import styles from './security.module.css';
+import {estimateRecording,recordingQuoteLine} from '../../src/domain/recording-storage.mjs';
 
 type Site = 'Home & family' | 'Shop & office' | 'Farm & remote land' | 'School & institution' | 'Industrial & warehouse' | 'Lodge & hospitality';
 type Goal = 'Protect the perimeter' | 'See and record events' | 'Control gates and doors' | 'Protect during power cuts' | 'Connect remote equipment' | 'Detect hazards and faults' | 'Secure devices and networks' | 'Manage multiple sites';
@@ -37,23 +38,35 @@ export default function SecurityBlueprintBuilder() {
   const [site, setSite] = useState<Site>('Home & family');
   const [chosen, setChosen] = useState<Goal[]>(['Protect the perimeter', 'See and record events', 'Protect during power cuts']);
   const [showPlan, setShowPlan] = useState(false);
+  const [sharePlan, setSharePlan] = useState(false);
+  const [cameras,setCameras]=useState('4');
+  const [bitrate,setBitrate]=useState('2');
+  const [days,setDays]=useState('14');
+  const recordingInput={cameras:Number(cameras),mbps:Number(bitrate),days:Number(days)};
+  const needsRecording=chosen.includes('See and record events');
+  const recording=estimateRecording(recordingInput);
+  const recordingLine=needsRecording?recordingQuoteLine(recordingInput):null;
+  const canGenerate=!needsRecording||recordingLine!==null;
 
   const summary = useMemo(() => chosen.map((goal) => recommendations[goal]), [chosen]);
   const message = [
-    'Hello TALUNZA Security. I used the Security Blueprint Builder.',
+    'Hello TALUNZA Security. Please assess this concept and prepare a private quotation.',
+    'Reference: security-blueprint-v1',
     'Property type: ' + site,
     'Priorities: ' + (chosen.length ? chosen.join('; ') : 'Please help me assess my needs'),
     'Preliminary considerations:',
     siteExtras[site],
     ...(summary.length ? summary.map((item, index) => (index + 1) + '. ' + item) : ['Begin with a security site assessment.']),
+    ...(recordingLine?[recordingLine]:[]),
     'This is an unverified concept, not a quotation or a confirmed installation.',
-    'Please advise on a site assessment. I can share my general area next.',
+    'Please confirm compatible equipment, quantities, installation, privacy requirements and lawful scope. I can share my general area next.',
   ].join('\n');
   const whatsappUrl = 'https://wa.me/263777323918?text=' + encodeURIComponent(message);
 
   function toggle(goal: Goal) {
     setChosen((previous) => previous.includes(goal) ? previous.filter((item) => item !== goal) : [...previous, goal]);
     setShowPlan(false);
+    setSharePlan(false);
   }
 
   return (
@@ -69,7 +82,7 @@ export default function SecurityBlueprintBuilder() {
       <div className={styles.builderMain}>
         <div className={styles.builderInputs}>
           <label className={styles.fieldLabel} htmlFor="security-site">What are you protecting?</label>
-          <select className={styles.siteSelect} id="security-site" value={site} onChange={(event) => { setSite(event.target.value as Site); setShowPlan(false); }}>
+          <select className={styles.siteSelect} id="security-site" value={site} onChange={(event) => { setSite(event.target.value as Site); setShowPlan(false); setSharePlan(false); }}>
             {siteChoices.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
           </select>
           <fieldset className={styles.goalFieldset}>
@@ -83,7 +96,17 @@ export default function SecurityBlueprintBuilder() {
               ))}
             </div>
           </fieldset>
-          <button type="button" className={styles.generate} onClick={() => setShowPlan(true)} aria-controls="security-blueprint-output">Generate my concept →</button>
+          {needsRecording&&<fieldset className={styles.goalFieldset} style={{minWidth:0}}>
+            <legend className={styles.fieldLabel}>Recording storage assumptions</legend>
+            <p style={{fontSize:'.85rem'}}>Illustrative, not recommended camera count or retention period. Use authorised retention requirements.</p>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,120px),1fr))',gap:'.6rem'}}>
+             {[{label:'Camera count',value:cameras,set:setCameras},{label:'Average Mbps per camera',value:bitrate,set:setBitrate},{label:'Continuous recording days',value:days,set:setDays}].map(f=><label key={f.label} style={{minWidth:0,fontSize:'.85rem',fontWeight:700}}>{f.label}<input type="number" inputMode="decimal" step="any" value={f.value} onChange={e=>{f.set(e.target.value);setShowPlan(false);setSharePlan(false)}} style={{display:'block',width:'100%',minHeight:48,minWidth:0,padding:'.4rem',fontSize:16,border:'1px solid #8397ad',borderRadius:'.4rem',color:'#08295c',background:'#fff'}}/></label>)}
+            </div>
+            <div role="status" style={{margin:'.75rem 0',padding:'.7rem',background:'#edf5f1',borderRadius:'.5rem',color:'#08295c'}}>
+             {recording.status==='PLANNING_ONLY'?<><strong>{recording.planningTb.toLocaleString('en-GB',{maximumFractionDigits:3})} TB planning storage</strong><p style={{fontSize:'.83rem',margin:'.3rem 0'}}>Includes 20% extra over calculated video data. Total assumed stream: {recording.totalMbps} Mbps. Verify recording settings, disk overhead and actual recorder limits.</p></>:<p>Enter 1–64 whole cameras, average bitrate from 0.1 to 32 Mbps and 1–90 whole recording days.</p>}
+            </div>
+          </fieldset>}
+          <button type="button" disabled={!canGenerate} className={styles.generate} onClick={() => setShowPlan(true)} aria-controls="security-blueprint-output">Generate my concept →</button>
         </div>
         <div className={styles.builderOutput} id="security-blueprint-output">
           <p className={styles.previewLabel} role="status" aria-live="polite">{showPlan ? 'YOUR PRELIMINARY SECURITY CONCEPT IS READY' : 'CONCEPT PREVIEW'}</p>
@@ -93,7 +116,9 @@ export default function SecurityBlueprintBuilder() {
               <p>{siteExtras[site]}</p>
               <ul>{(summary.length ? summary : ['Start with a site security assessment and identify essential protection needs.']).map((item) => <li key={item}>{item}</li>)}</ul>
               <p className={styles.disclaimer}>This is a rule-based planning aid, not an AI diagnosis, engineering design, protection guarantee or confirmed availability. TALUNZA checks equipment, law, privacy, staffing and the site before any quotation or work.</p>
-              <a href={whatsappUrl} className={styles.resultLink} target="_blank" rel="noopener noreferrer">Share this preliminary concept with TALUNZA →</a>
+              <details><summary style={{cursor:'pointer',minHeight:48,padding:'.65rem 0'}}>Preview private quotation request</summary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',font:'inherit',fontSize:'.85rem'}}>{message}</pre></details>
+              <label style={{display:'flex',alignItems:'center',gap:'.6rem',minHeight:48}}><input type="checkbox" checked={sharePlan} onChange={event=>setSharePlan(event.target.checked)}/> I choose to share this concept with TALUNZA for assessment and a private quotation.</label>
+              {sharePlan&&<a href={whatsappUrl} className={styles.resultLink} target="_blank" rel="noopener noreferrer">Review and request quotation on WhatsApp →</a>}
             </>
           ) : (
             <>

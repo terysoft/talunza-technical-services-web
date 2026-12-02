@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import BatteryRuntimeCalculator from './BatteryRuntimeCalculator';
+import SolarQuotePlanner from './SolarQuotePlanner';
 
 type Goal = 'backup' | 'off_grid' | 'reduce_bills' | 'upgrade' | 'repair';
 
@@ -51,6 +52,7 @@ export default function SolarAssessmentPage() {
       </section>
 
       <section className="section" style={{ paddingTop: '2.5rem', paddingBottom: '3rem' }}>
+        <SolarQuotePlanner />
         <BatteryRuntimeCalculator />
         <form
           aria-label="Solar energy enquiry"
