@@ -1,19 +1,29 @@
 'use client';
 import {useState} from 'react';
+import type { BackupTransfer } from '../../../src/domain/solar-backup-transfer.mjs';
 import {estimateBatteryRuntime} from '../../../src/domain/battery-runtime.mjs';
 const fields=[['voltage','Nominal battery voltage (V)','25.6'],['capacityAh','Total battery bank capacity (Ah)','100'],['usable','Assumed usable capacity (%)','80'],['efficiency','Assumed inverter efficiency (%)','90'],['loadWatts','Constant AC load (W)','200']] as const;
-export default function BatteryRuntimeCalculator(){
+export default function BatteryRuntimeCalculator({ transfer }: { transfer: BackupTransfer | null }){
  const [values,setValues]=useState<Record<string,string>>(Object.fromEntries(fields.map(([key,,value])=>[key,value])));
  const [ready,setReady]=useState(false);
+ const [applied, setApplied] = useState(transfer);
+ const [fromInventory, setFromInventory] = useState(false);
+ if (transfer && transfer !== applied) {
+  setApplied(transfer);
+  setFromInventory(true);
+  setValues({ ...values, loadWatts: String(transfer.loadWatts) });
+  setReady(false);
+ }
  const result=estimateBatteryRuntime({voltage:Number(values.voltage),capacityAh:Number(values.capacityAh),usableFraction:Number(values.usable)/100,efficiency:Number(values.efficiency)/100,loadWatts:Number(values.loadWatts)});
  const fmt=(n:number)=>n>0&&n<0.01?'<0.01':n.toLocaleString('en-GB',{maximumFractionDigits:2});
  return <section className="engineeringWorkbench solarTool" aria-labelledby="runtime-heading">
- <header className="engineeringHeading"><p className="eyebrow dark">02 · Estimate runtime</p><h2 id="runtime-heading">How long will your battery last?</h2></header>
+ <header className="engineeringHeading"><p className="eyebrow dark">Estimate runtime</p><h2 id="runtime-heading">How long will your battery last?</h2></header>
  <p>Explore a fictional example or enter verified battery-bank ratings and your own assumptions. The calculator runs on this page without AI, sends no calculation data, and is not a system design or quotation.</p>
+ {fromInventory && <p className="engineeringHint">Inventory load applied as a constant load assumption. Runtime is calculated from the battery ratings below.</p>}
  <div className="engineeringInputs">
- {fields.map(([key,label])=><label key={key} htmlFor={'runtime-'+key} style={{display:'grid',gap:'.3rem',fontWeight:600}}>{label}<input id={'runtime-'+key} type="number" inputMode="decimal" step="any" value={values[key]} onChange={e=>{setValues(old=>({...old,[key]:e.target.value}));setReady(false)}} style={{width:'100%',minHeight:48,padding:'.65rem',fontSize:16,border:'1px solid #b9c9cc',borderRadius:'.55rem'}}/></label>)}
+ {fields.map(([key,label])=><label key={key} htmlFor={'runtime-'+key} style={{display:'grid',gap:'.3rem',fontWeight:600}}>{label}<input id={'runtime-'+key} type="number" inputMode="decimal" step="any" value={values[key]} onChange={e=>{setValues(old=>({...old,[key]:e.target.value}));if(key==='loadWatts')setFromInventory(false);setReady(false)}} style={{width:'100%',minHeight:48,padding:'.65rem',fontSize:16,border:'1px solid #b9c9cc',borderRadius:'.55rem'}}/></label>)}
  </div>
- <div className="engineeringActions solarRuntimeActions"><button className="engineeringButton" type="button" onClick={()=>setReady(true)}>Calculate estimate</button><button className="engineeringReset" type="button" onClick={()=>{setValues(Object.fromEntries(fields.map(([key,,value])=>[key,value])));setReady(false)}}>Reset example</button></div>
+ <div className="engineeringActions solarRuntimeActions"><button className="engineeringButton" type="button" onClick={()=>setReady(true)}>Calculate estimate</button><button className="engineeringReset" type="button" onClick={()=>{setValues(Object.fromEntries(fields.map(([key,,value])=>[key,value])));setFromInventory(false);setReady(false)}}>Reset example</button></div>
  <div role="status" aria-live="polite" style={{marginTop:'1rem'}}>
  {ready&&(result.status==='INVALID_INPUT'?<p>Enter positive numeric ratings and load, with capacity use and efficiency above zero and at most 100%.</p>:<div className="solarResult"><strong style={{fontSize:'1.6rem',color:'#08295c'}}>{fmt(result.runtimeHours)} hours estimated</strong>
  <p style={{fontSize:'.9rem',margin:'.3rem 0 1rem'}}>At the entered constant AC load, without solar charging.</p>

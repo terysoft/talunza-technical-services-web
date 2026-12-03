@@ -37,7 +37,7 @@ test('recording invalid bounds and brief',()=>{
 test('UI integration preserves explicit consent and existing assessment',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  const solar=read('app/solar/assessment/SolarQuotePlanner.tsx'),page=read('app/solar/assessment/page.tsx'),security=read('app/security/SecurityBlueprintBuilder.tsx');
- assert.match(page,/<SolarQuotePlanner \/>/);assert.match(page,/<BatteryRuntimeCalculator \/>/);
+ assert.match(page,/<SolarQuotePlanner transfer=\{transfer\} \/>/);assert.match(page,/<BatteryRuntimeCalculator transfer=\{transfer\} \/>/);
  assert.match(solar,/share&&<a href=/);assert.match(solar,/setShare\(false\)/);
  assert.match(security,/sharePlan&&<a href=/);assert.match(security,/setSharePlan\(false\)/);assert.match(security,/disabled=\{!canGenerate\}/);
  assert.doesNotMatch(solar+security,/\b(fetch|localStorage|sessionStorage)\b/);

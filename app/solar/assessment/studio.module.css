@@ -1,0 +1,215 @@
+.studio :global(.solarWorkbenchSection) {
+  width: min(1452px, 100%);
+  margin-inline: auto;
+}
+
+.studio :global(.engineeringWorkbench) {
+  width: 100%;
+}
+
+.studio :global(.solarEnquiry) {
+  width: min(900px, 100%);
+}
+
+.inventory, .calculators {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.calculators {
+  margin-bottom: 1.25rem;
+}
+
+.calculators > section {
+  margin: 0;
+}
+
+.inventoryHeader {
+  display: none;
+}
+
+.row {
+  min-width: 0;
+  margin: .75rem 0;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.row legend, .outage legend {
+  font-weight: 700;
+}
+
+.rowFields {
+  display: grid;
+  gap: .65rem;
+}
+
+.rowFields label, .addControls label, .outage > label {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.rowFields input, .rowFields select, .addControls select, .outage > label input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .45rem;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  border: 1px solid #8397ad;
+  border-radius: .5rem;
+  background: white;
+}
+
+.rowFields button, .addControls button {
+  min-height: 44px;
+  align-self: end;
+  padding: .35rem .55rem;
+  border-radius: .5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.addControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+
+.summary {
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--talunza-violet);
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+
+.summary h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.2rem;
+}
+
+.summary figure strong {
+  font-size: .9rem;
+}
+
+.outage {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.outage fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 .8rem;
+}
+
+.outage fieldset label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5rem;
+}
+
+.outage [role="status"]:empty {
+  margin: 0;
+}
+
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 1rem 0;
+  padding: .65rem;
+  gap: .4rem;
+  border-radius: .65rem;
+  background: #edf0f6;
+  color: var(--tlz-brand-navy);
+}
+
+.flow li {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flow svg {
+  flex: none;
+  color: var(--talunza-violet);
+}
+
+.flow small {
+  display: block;
+}
+
+@media (min-width: 38rem) {
+  .rowFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 58rem) {
+  .calculators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventoryHeader, .rowFields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(4.25rem, .55fr) repeat(2, minmax(4.75rem, .7fr)) minmax(8rem, 1.1fr) 5rem;
+    gap: .5rem;
+    align-items: center;
+  }
+
+  .inventoryHeader {
+    padding-inline: .55rem;
+    font-weight: 700;
+  }
+
+  .row {
+    margin: .25rem 0;
+    padding: .3rem .5rem;
+  }
+
+  .row legend, .rowFields label span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 69rem) {
+  .inventory {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .flow {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+
+  .flow li {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .flow svg {
+    transform: rotate(90deg);
+  }
+}

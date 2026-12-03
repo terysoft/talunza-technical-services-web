@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import BatteryRuntimeCalculator from './BatteryRuntimeCalculator';
 import ApplianceLoadPlanner from './ApplianceLoadPlanner';
 import SolarQuotePlanner from './SolarQuotePlanner';
+import type { BackupTransfer } from '../../../src/domain/solar-backup-transfer.mjs';
+import styles from './studio.module.css';
 
 type Goal = 'backup' | 'off_grid' | 'reduce_bills' | 'upgrade' | 'repair';
 
@@ -14,6 +16,7 @@ function safeText(value: string, maxLength: number): string {
 }
 
 export default function SolarAssessmentPage() {
+  const [transfer, setTransfer] = useState<BackupTransfer | null>(null);
   const [goal, setGoal] = useState<Goal>('backup');
   const [locality, setLocality] = useState('');
   const [appliances, setAppliances] = useState('');
@@ -42,28 +45,30 @@ export default function SolarAssessmentPage() {
   const whatsapp = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
 
   return (
-    <main>
+    <main className={styles.studio}>
       <section className="hero solarWorkbenchHero">
-        <div style={{ width: 'min(900px, calc(100% - 2rem))', margin: 'auto', padding: 'clamp(1.5rem,4vw,3rem) 0' }}>
+        <div style={{ width: 'min(1420px, calc(100% - 2rem))', margin: 'auto', padding: 'clamp(1.5rem,4vw,3rem) 0' }}>
           <p className="eyebrow">TALUNZA ENERGY · DESIGN BEFORE SUPPLY</p>
-          <h1 style={{ maxWidth: '15ch', fontSize: 'clamp(2.2rem, 6vw, 4.3rem)' }}>Tell us what you need to power.</h1>
+          <h1 style={{ maxWidth: 'none', fontSize: 'clamp(2.2rem, 6vw, 4.3rem)' }}>Solar assessment studio.</h1>
           <p className="heroCopy">Complete a short energy assessment before choosing solar equipment. No guessed inverter sizes or guaranteed solar output.</p>
-          <nav className="engineeringJump" aria-label="Solar assessment tools"><a href="#appliance-load-heading">List your appliances</a><a href="#solar-quote-planner">Size your battery</a><a href="#runtime-heading">Estimate backup time</a><a href="#solar-enquiry">Request assessment</a></nav>
+          <nav className="engineeringJump" aria-label="Solar assessment tools"><a href="#appliance-load-heading">List your appliances</a><a href="#solar-quote-planner">Plan battery capacity</a><a href="#runtime-heading">Estimate backup time</a><a href="#solar-enquiry">Request assessment</a></nav>
           <p style={{ color: '#bde7d2', marginTop: '1.25rem' }}>Free initial WhatsApp assessment. Site visits, installation, materials and travel are quoted separately.</p>
         </div>
       </section>
 
       <section className="section solarWorkbenchSection">
-        <ApplianceLoadPlanner />
-        <SolarQuotePlanner />
-        <BatteryRuntimeCalculator />
+        <ApplianceLoadPlanner onTransfer={setTransfer} />
+        <div className={styles.calculators}>
+          <SolarQuotePlanner transfer={transfer} />
+          <BatteryRuntimeCalculator transfer={transfer} />
+        </div>
         <form
           id="solar-enquiry"
           className="engineeringWorkbench solarEnquiry"
           aria-label="Solar energy enquiry"
           onSubmit={(event) => event.preventDefault()}
         >
-          <header className="engineeringHeading"><p className="eyebrow dark">03 · Talk to a technician</p><h2>Solar energy assessment</h2></header>
+          <header className="engineeringHeading"><p className="eyebrow dark">Talk to a technician</p><h2>Solar energy assessment</h2></header>
           <p style={{ color: '#516872', marginTop: 0 }}>No account needed. Your answers stay on this page until you choose to open WhatsApp. Nothing is sent to TALUNZA automatically.</p>
 
           <label htmlFor="energy-goal" style={{ display: 'block', fontWeight: 750, marginTop: '1.4rem' }}>What are you trying to achieve?</label>
