@@ -25,3 +25,16 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid
 @media(max-width:680px){main :is(input:not([type=checkbox]):not([type=radio]),select,textarea,button,summary){min-height:48px}.technicalGatewayGroups{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){main :is(a,button,input,select,textarea,summary):focus-visible{outline-color:Highlight}.technicalGatewayInner,.technicalGatewayGroups a,.serviceCard,.packageCard{background:Canvas;color:CanvasText;border-color:CanvasText}.technicalGatewayIntro h2,.technicalGatewayIntro p:not(.eyebrow),.technicalGatewayNote{color:CanvasText}.technicalGatewayAction{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}.technicalGatewayTools a,.technicalGatewayGroups a{color:LinkText}}
+
+
+/* Corporate connection: identical presentation in each independently built division. */
+.tlz-company-bridge{background:#0b2033;color:#fff;border-bottom:2px solid var(--tlz-brand-violet);padding:0 max(1rem,4vw)}
+.tlz-company-bridge-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .9rem;max-width:1280px;margin:auto}
+.tlz-company-bridge a{display:inline-flex;align-items:center;min-height:48px;color:#fff;font-size:.85rem;font-weight:650;text-decoration:none;line-height:1.35;padding:.35rem .4rem}
+.tlz-company-bridge .tlz-company-home{font-weight:850;letter-spacing:.025em;padding-left:0}
+.tlz-company-bridge nav{display:flex;align-items:center;gap:.2rem .9rem;flex-wrap:wrap}
+.tlz-company-bridge a[aria-current="true"]{color:#cdeedc;text-decoration:underline;text-underline-offset:4px}
+.tlz-company-bridge a:hover{text-decoration:underline;text-underline-offset:4px}
+.tlz-company-bridge a:focus-visible{outline:3px solid #c6b6f8;outline-offset:-3px}
+@media(max-width:640px){.tlz-company-bridge-inner{justify-content:flex-start;gap:0 .45rem}.tlz-company-bridge nav{gap:0 .35rem}.tlz-company-bridge a{font-size:.78rem;padding-inline:.25rem}}
+@media(forced-colors:active){.tlz-company-bridge{background:Canvas;color:CanvasText;border-color:CanvasText}.tlz-company-bridge a,.tlz-company-bridge a[aria-current="true"]{color:LinkText}.tlz-company-bridge a:focus-visible{outline-color:Highlight}}
