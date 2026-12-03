@@ -42,24 +42,26 @@ export default function SolarAssessmentPage() {
 
   return (
     <main>
-      <section className="hero" style={{ minHeight: 'auto' }}>
-        <div style={{ width: 'min(900px, calc(100% - 2rem))', margin: 'auto', padding: '3rem 0' }}>
+      <section className="hero solarWorkbenchHero">
+        <div style={{ width: 'min(900px, calc(100% - 2rem))', margin: 'auto', padding: 'clamp(1.5rem,4vw,3rem) 0' }}>
           <p className="eyebrow">TALUNZA ENERGY · DESIGN BEFORE SUPPLY</p>
           <h1 style={{ maxWidth: '15ch', fontSize: 'clamp(2.2rem, 6vw, 4.3rem)' }}>Tell us what you need to power.</h1>
           <p className="heroCopy">Complete a short energy assessment before choosing solar equipment. No guessed inverter sizes or guaranteed solar output.</p>
+          <nav className="engineeringJump" aria-label="Solar assessment tools"><a href="#solar-quote-planner">Size your battery</a><a href="#runtime-heading">Estimate backup time</a><a href="#solar-enquiry">Request assessment</a></nav>
           <p style={{ color: '#bde7d2', marginTop: '1.25rem' }}>Free initial WhatsApp assessment. Site visits, installation, materials and travel are quoted separately.</p>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '2.5rem', paddingBottom: '3rem' }}>
+      <section className="section solarWorkbenchSection">
         <SolarQuotePlanner />
         <BatteryRuntimeCalculator />
         <form
+          id="solar-enquiry"
+          className="engineeringWorkbench solarEnquiry"
           aria-label="Solar energy enquiry"
-          style={{ maxWidth: 760, margin: 'auto', padding: 'clamp(1rem, 4vw, 2rem)', background: '#fff', border: '1px solid #d8e2e1', borderRadius: '1.25rem' }}
           onSubmit={(event) => event.preventDefault()}
         >
-          <h2 style={{ fontSize: '1.6rem', margin: '0 0 .5rem', letterSpacing: '-.04em' }}>Solar energy assessment</h2>
+          <header className="engineeringHeading"><p className="eyebrow dark">03 · Talk to a technician</p><h2>Solar energy assessment</h2></header>
           <p style={{ color: '#516872', marginTop: 0 }}>No account needed. Your answers stay on this page until you choose to open WhatsApp. Nothing is sent to TALUNZA automatically.</p>
 
           <label htmlFor="energy-goal" style={{ display: 'block', fontWeight: 750, marginTop: '1.4rem' }}>What are you trying to achieve?</label>
@@ -95,10 +97,10 @@ export default function SolarAssessmentPage() {
             <span>I choose to share the information above with TALUNZA through WhatsApp so the team can respond to my enquiry. This is not consent to receive marketing messages.</span>
           </label>
 
-          <div style={{ background: '#f0f6f5', borderRadius: '.85rem', padding: '1rem', marginBottom: '1rem' }}>
-            <strong>Preview before sending</strong>
+          <details className="solarBriefPreview" open={complete}>
+            <summary>Preview before sending</summary>
             <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', font: 'inherit', fontSize: '.86rem', margin: '.75rem 0 0' }}>{message}</pre>
-          </div>
+          </details>
 
           {complete ? (
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', padding: '1rem', borderRadius: '.8rem', background: '#0c6349', color: '#fff', textDecoration: 'none', fontWeight: 800 }}>Review and send via WhatsApp</a>
@@ -113,6 +115,6 @@ export default function SolarAssessmentPage() {
   );
 }
 
-const field: React.CSSProperties = { display: 'block', width: '100%', marginTop: '.4rem', padding: '.9rem', font: 'inherit', border: '1px solid #b9c9cc', borderRadius: '.65rem', background: '#fff', color: '#07131f' };
+const field: React.CSSProperties = { display: 'block', width: '100%', marginTop: '.4rem', padding: '.9rem', font: 'inherit', fontSize: 16, minHeight: 48, border: '1px solid #8397ad', borderRadius: '.65rem', background: '#fff', color: '#07131f' };
 const label: React.CSSProperties = { display: 'block', fontWeight: 750, marginTop: '1.3rem' };
 const hint: React.CSSProperties = { color: '#526973', fontSize: '.87rem', lineHeight: 1.6 };
