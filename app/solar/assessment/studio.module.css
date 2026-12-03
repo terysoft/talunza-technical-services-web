@@ -79,7 +79,7 @@
 .addControls {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: flex-end;
   gap: .65rem;
   margin-top: .75rem;
 }

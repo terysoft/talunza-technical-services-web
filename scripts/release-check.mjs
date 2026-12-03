@@ -1,6 +1,6 @@
 // Local release verification only. No installs, deploys, pushes or workflow dispatch.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -40,18 +40,22 @@ export function main(root = resolve(fileURLToPath(new URL('..', import.meta.url)
   const next = join(root, 'node_modules', 'next', 'dist', 'bin', 'next');
   const tsc = join(root, 'node_modules', 'typescript', 'bin', 'tsc');
   if (!existsSync(next) || !existsSync(tsc)) return fail('Install locked dependencies first with npm ci.');
+  const testFiles = ['tests', 'scripts', 'src/domain'].flatMap(directory =>
+    readdirSync(join(root, directory), { recursive: true }).filter(name => name.endsWith('.test.mjs')).sort()
+      .map(name => join(directory, name)));
+  const testIsolation = major >= 24 ? '--test-isolation=none' : '--experimental-test-isolation=none';
   const steps = [
-    { name: 'Infrastructure, solar and release-runner tests', args: ['--test', 'tests/infrastructure-readiness.test.mjs', 'tests/infrastructure-survey.test.mjs', 'tests/infrastructure-passport.test.mjs', 'tests/infrastructure-pilot-economics.test.mjs', 'tests/release-check.test.mjs', 'scripts/solar-guide-contract.test.mjs', 'tests/responsive-polish.test.mjs', 'tests/public-quote-policy.test.mjs'] },
-    { name: 'Incubator quote tests', args: ['--experimental-strip-types', '--test', 'tests/incubator-quote.test.mjs'] },
+    { name: 'Complete Technical test suite', args: ['--test', testIsolation, ...testFiles] },
     { name: 'Security source contract', args: ['scripts/security-site-contract.mjs'] },
     { name: 'Discovery source contract', args: ['scripts/check-ai-discovery.mjs'] },
-    { name: 'Next static production build', args: [next, 'build'] },
-    { name: 'TypeScript check after generated Next types', args: [tsc, '--noEmit'] }
+    { name: 'Next standalone production build', args: [next, 'build'], staticPreview: '0' },
+    { name: 'Next static production export', args: [next, 'build'], staticPreview: '1' },
+    { name: 'TypeScript check after generated Next types', args: [tsc, '--noEmit'] },
   ];
   console.log('Local verification HEAD: ' + head.stdout.trim());
   const outcome = runSteps(steps, step => {
     console.log('\n== ' + step.name + ' ==');
-    return spawnSync(process.execPath, step.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_BASE_PATH: '/technical', TALUNZA_STATIC_PREVIEW: '1', NEXT_TELEMETRY_DISABLED: '1' }, windowsHide: true });
+    return spawnSync(process.execPath, step.args, { cwd: root, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_BASE_PATH: '/technical', TALUNZA_STATIC_PREVIEW: step.staticPreview ?? '0', NEXT_TELEMETRY_DISABLED: '1' }, windowsHide: true });
   });
   if (!outcome.passed) return fail('Step failed: ' + outcome.results.at(-1).name);
   const issues = checkExport(join(root, 'out'));
