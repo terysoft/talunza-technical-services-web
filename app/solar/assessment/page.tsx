@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import BatteryRuntimeCalculator from './BatteryRuntimeCalculator';
+import ApplianceLoadPlanner from './ApplianceLoadPlanner';
 import SolarQuotePlanner from './SolarQuotePlanner';
 
 type Goal = 'backup' | 'off_grid' | 'reduce_bills' | 'upgrade' | 'repair';
@@ -47,12 +48,13 @@ export default function SolarAssessmentPage() {
           <p className="eyebrow">TALUNZA ENERGY · DESIGN BEFORE SUPPLY</p>
           <h1 style={{ maxWidth: '15ch', fontSize: 'clamp(2.2rem, 6vw, 4.3rem)' }}>Tell us what you need to power.</h1>
           <p className="heroCopy">Complete a short energy assessment before choosing solar equipment. No guessed inverter sizes or guaranteed solar output.</p>
-          <nav className="engineeringJump" aria-label="Solar assessment tools"><a href="#solar-quote-planner">Size your battery</a><a href="#runtime-heading">Estimate backup time</a><a href="#solar-enquiry">Request assessment</a></nav>
+          <nav className="engineeringJump" aria-label="Solar assessment tools"><a href="#appliance-load-heading">List your appliances</a><a href="#solar-quote-planner">Size your battery</a><a href="#runtime-heading">Estimate backup time</a><a href="#solar-enquiry">Request assessment</a></nav>
           <p style={{ color: '#bde7d2', marginTop: '1.25rem' }}>Free initial WhatsApp assessment. Site visits, installation, materials and travel are quoted separately.</p>
         </div>
       </section>
 
       <section className="section solarWorkbenchSection">
+        <ApplianceLoadPlanner />
         <SolarQuotePlanner />
         <BatteryRuntimeCalculator />
         <form
