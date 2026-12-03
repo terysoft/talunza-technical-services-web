@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {summarizeApplianceLoads as sum} from '../src/domain/appliance-load.mjs';
+const row=(overrides={})=>({name:'Light',quantity:'4',watts:'10',hours:'5',...overrides});
+test('quantity, connected power and daily energy are distinct',()=>{const r=sum([row(),row({name:'TV',quantity:'1',watts:'60',hours:'3'})]);assert.equal(r.status,'PLANNING_ONLY');assert.equal(r.connectedWatts,100);assert.equal(r.dailyWh,380);assert.deepEqual(r.items.map(x=>x.dailyWh),[200,180])});
+test('zero hours is deliberate and does not erase connected load',()=>{const r=sum([row({hours:'0'})]);assert.equal(r.connectedWatts,40);assert.equal(r.dailyWh,0)});
+test('decimal ratings and hours',()=>{const r=sum([row({quantity:'2',watts:'7.5',hours:'1.5'})]);assert.equal(r.dailyWh,22.5)});
+test('unknown fields, nonfinite and out of range inputs fail closed',()=>{for(const overrides of [{name:' '},{quantity:'0'},{quantity:'1.5'},{quantity:'101'},{watts:''},{watts:'0'},{watts:'Infinity'},{watts:'100001'},{hours:''},{hours:'25'},{hours:'-1'},{hours:'NaN'}])assert.equal(sum([row(overrides)]).status,'INVALID_INPUT',JSON.stringify(overrides))});
+test('an incomplete row suppresses the whole total',()=>{assert.deepEqual(sum([row(),row({watts:''})]),{status:'INVALID_INPUT',invalidRows:[1]})});
+test('empty and oversized lists rejected',()=>{for(const rows of [null,[],Array.from({length:21},()=>row())])assert.equal(sum(rows).status,'INVALID_INPUT')});
