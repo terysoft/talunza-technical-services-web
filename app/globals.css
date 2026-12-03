@@ -101,3 +101,23 @@
 .infrastructureServices .serviceCard>a{display:inline-flex;align-items:center;min-height:48px}
 @media(max-width:560px){.engineeringInputs{grid-template-columns:minmax(0,1fr)}.engineeringFlow{flex-direction:column;gap:.1rem}.engineeringFlow b{transform:rotate(90deg)}.engineeringFlow span{padding:.3rem}.engineeringFields{padding:.75rem}}
 @media(forced-colors:active){.engineeringWorkbench :is(input,select,button,a,summary):focus-visible,.engineeringJump a:focus-visible{outline-color:Highlight}}
+
+/* Solar tools reuse the compact engineering workbench and keep native fragment navigation. */
+.solarWorkbenchSection{padding:clamp(1.25rem,4vw,3rem) 1rem}
+.solarTool{margin-bottom:1.2rem}
+.solarTool [id],.solarEnquiry{scroll-margin-top:8rem}
+.solarTool .engineeringHeading h2,.solarEnquiry .engineeringHeading h2{line-height:1.15}
+.solarTool>p{color:#405765}
+.solarTool .engineeringInputs label{align-content:start}
+.solarRuntimeActions{margin-top:1rem}
+.solarResult{padding:1rem;background:#edf5f1;border:1px solid #cadfd7;border-radius:.65rem;overflow-wrap:anywhere}
+.solarMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0}
+.solarMetrics>div{padding:.65rem;background:#fff;border:1px solid #d8e2e1;border-radius:.45rem;min-width:0}
+.solarMetrics dt{font-size:.8rem;color:#405765}
+.solarMetrics dd{margin:.15rem 0 0;font-size:1.2rem;font-weight:800}
+.solarBriefPreview{background:#f0f6f5;border-radius:.65rem;padding:.7rem 1rem;margin-bottom:1rem}
+.solarBriefPreview summary{display:list-item;min-height:48px;padding:.6rem 0;font-weight:750;cursor:pointer}
+.solarEnquiry input[type="checkbox"],.solarTool input[type="checkbox"]{width:20px;height:20px;flex-shrink:0;accent-color:#164e43}
+.solarEnquiry textarea{resize:vertical}
+.solarEnquiry a{overflow-wrap:anywhere}
+@media(max-width:380px){.solarMetrics{grid-template-columns:1fr}}
