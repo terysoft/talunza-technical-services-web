@@ -77,3 +77,62 @@ The tracked Home Caddy image serves files from `/srv` and defines an explicit 40
 Chrome 158 visited Home, Technical, Solar landing, Solar assessment, Solar guide, infrastructure readiness, Media and Media Production. All inspected pages fit the tested desktop, tablet and phone widths of 1440, 768 and 390 px. Assessment also fit 320 px. The run navigated actual links across the sites, exercised Solar Studio calculations and explicit backup transfer, and verified the flow text in Chrome's accessibility tree with decorative SVG arrows hidden. Infrastructure screening showed missing evidence for blank inputs, validation for zero load and 1,112 Wh for a synthetic 200 W / 4 h estimate with 90% conversion efficiency and 80% usable fraction. Reset cleared the result. Local 308 and 404 probes passed. The run recorded zero browser exceptions, console errors, or failed local assets. This was a headless viewport and accessibility-tree check. Physical devices, assistive technology and form submissions were outside the run.
 
 Local evidence is in `/tmp/tlz-ecosystem-evidence/`, with logs at `/tmp/tlz-ecosystem-browser.log`, `/tmp/tlz-ecosystem-route-check.log` and `/tmp/tlz-assurance-live.log`. The browser and public HTTP probes used the local scripts `/tmp/tlz-ecosystem-browser.mjs` and `/tmp/tlz-assurance-live.sh`.
+
+## Committed release candidate
+
+This supersedes the working-tree verification above. The exact candidate sources and their relationships are recorded here. Each new commit carries `[skip ci]`.
+
+| Repository | Existing branch | Candidate source | Relationship |
+| --- | --- | --- | --- |
+| Home | `qa/reconciled-home-20261203` | `fd815e0f2ad072930944f47614f0c55afc3eb788` | From `08afa631941023b4cef20bc8c186244c695032d0` through `1273291d1a2fe9a39a5724b25cd9f1eed1c334d7` (preview) and `4b9c77c0d7b0c570dbf06190c25d8d4c03d0875f` (release assembly and runbook) |
+| Technical Services | `qa/reconciled-technical-20261203` | `6b7c3330d5b1be7ee4ac77dcca5258d7d5599be9` | Direct child of the verified Solar Studio integration at `fb8713948501162ba9478c89deb9a6b5560dd7c3`. The subsequent evidence-only commit does not enter the artifact. |
+| Media | `qa/reconciled-media-20261203` | `0e37a464301af1652a0c96e39bd40c2777d8b113` | Unchanged. Built from its committed tree. |
+
+Home owns the preview server and its fixture, production entry points, assembly script and founder operations runbook. Technical owns the CSS and scoped ESM fixes, release runner and this evidence record. No changes were found outside the prior assurance scope in the selected worktrees. Separate public-launch, Solar Studio feature and older release worktrees were retained.
+
+### Candidate verification
+
+The detached Technical checkout started without generated outputs, and `node scripts/release-check.mjs` exited 0. All 90 cases across 20 test files, security and discovery contracts, standalone and export builds, generated-page count (17), typecheck and the 12-route export check passed. The runner tests exercised fail-fast handling, spawn errors and signals. The CSS, Webpack and module-type warnings did not recur. Node 24.21.0 and Python 3.12.3 were used. Home and Media came from clean tracked-source snapshots. Media generated 14 static pages. The Home `npm run release:audit` and the existing Caddy container health/root smoke script against the assembled tree both passed.
+
+The final staged payload was served via the existing loopback preview server with all three mount paths. The crawler passed 257 of 257 local targets across 161 HTML files. Chrome passed Home-to-Technical and Home-to-Media navigation, Solar landing, assessment and guide, calculator transfer and consent reset, accessible energy-flow text, infrastructure screening, Media Production, and 308/404 checks. No horizontal overflow at 1440, 768 and 390 px, or at 320 px for Solar Studio. The final run asserted zero JavaScript exceptions, console errors and failed local asset requests. One earlier candidate triggered an implicit favicon 404. The final Home commit supplies the existing TALUNZA mark only for assembled subsite pages without a declared icon. Physical devices, screen readers and production interaction remain separate checks.
+
+The source comparison confirmed no changes to ZERA educational/regulatory content or the manifest, Technical catalogue, Solar guidance, calculator engines, infrastructure, security, incubator enquiry behavior, consent controls, research-status wording, or the existing brand system. The Home assembly gate rejected a missing guide and a missing Next asset before writing a release. Existing Home audits also passed.
+
+### Artifact manifest
+
+| File or scope | SHA-256 |
+| --- | --- |
+| Assembled payload, excluding its manifest | `a72845b297f022855fa3911fe8da6c32dd1720bd3e1785785afc752638dd0961` |
+| Home `/` payload | `482075961181ac119d066b12795486996e13bd267977e7489bd252de295693a0` |
+| Technical `/technical/` payload | `c517a4362a0e33c36b822e3ea3ab29d5a6e3a8e8c904bcc31e3a11a21d9d103c` |
+| Media `/media/` payload | `be909096197155298e9e767cfcb0fa734f7bd160b77cbfe1f46d848d1d93206e` |
+| `release-manifest.json` | `296fbfac6a5e9cc1c2d68f619f9aae20583b68a2841ca7dca554bb45c1597a33` |
+| Local transport archive | `fcd69311fea09079219c30fc8498d8b299adc89a59157046ce802d9e9fffde00` |
+
+The public manifest contains the exact sources, required route files, mounts and per-mount and aggregate digests. Local files are `/tmp/tlz-rc-preview-final/public/release-manifest.json` and `/tmp/tlz-rc-release.tar`. Screenshots are in `/tmp/tlz-rc-evidence/`. Logs are `/tmp/tlz-rc-technical.log`, `/tmp/tlz-rc-media.log`, `/tmp/tlz-rc-home-audit.log`, `/tmp/tlz-rc-container.log`, `/tmp/tlz-rc-routes.log` and `/tmp/tlz-rc-browser.log`. Reassembling the same build inputs and normalizing archive times, modes and owners reproduced the archive SHA. A fresh Next build may produce different bytes and must carry its own manifest and verification.
+
+```sh
+# Technical detached checkout with installed locked dependencies
+node scripts/release-check.mjs
+
+# Media source snapshot with installed locked dependencies
+NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_BASE_PATH=/media NEXT_PUBLIC_SITE_URL=https://talunza.co.zw/media npm run build
+
+# Home source snapshot, using fresh Technical and Media out directories
+npm run release:audit
+stage=$(mktemp -d)
+python3 scripts/assemble-release.py "$stage" public "$TECH_OUT" "$MEDIA_OUT" \
+  fd815e0f2ad072930944f47614f0c55afc3eb788 \
+  6b7c3330d5b1be7ee4ac77dcca5258d7d5599be9 \
+  0e37a464301af1652a0c96e39bd40c2777d8b113
+tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode='a=rX,u+w' -C "$stage" -cf "$ARCHIVE" .
+sha256sum "$ARCHIVE" "$stage/release-manifest.json"
+```
+
+### Production readback and release decision
+
+The public [release manifest](https://talunza.co.zw/release-manifest.json) returned 200 and reported Home `369bac584e1393f6a36ea567719db3e64e141567`, Technical `debe31fe6b4c2bbeb8e61c1b33c4594aadc8d55a` and Media `4eafcb07acf1d43d1da736bde0cbaee303bc43cf`. The active Technical source predates the missing solar and infrastructure routes.
+
+The slashless HTTPS GET for `/technical/solar?release_probe=1` returned an NGINX 301 with `Location: http://talunza.co.zw/technical/solar/?release_probe=1` via Caddy. The existing headers support an origin-generated directory redirect behind TLS termination. The active origin rule and forwarded-protocol configuration remain unverified. The [founder WSL runbook](https://github.com/terysoft/talunza-home/blob/main/docs/operations/founder-wsl-release-runbook.md) has a local candidate update with the conditional NGINX correction, verification and rollback commands. Use the local version in the candidate Home checkout. The redirect correction needs an authorised operator to identify the owning rule before applying it.
+
+The combined and manual release paths validate and fingerprint the full artifact before upload. All production entry points now use the combined build. The founder runbook records prerequisite tools, how to capture the current manifest and retain or back up the previous release, the existing activation helper, post-deployment smoke tests, rollback, and restore from protected backup. The server helper's pointer semantics still need operator confirmation. The historical fallback script requires current clean `main` checkouts. Before an approved release, reconcile the three source refs with that policy. If the sources are merged onto new SHAs or rebuilt, reassemble and verify the resulting manifest and archive. Promotion of the local refs and production activation remain founder-controlled. No workflow or live change was performed.
