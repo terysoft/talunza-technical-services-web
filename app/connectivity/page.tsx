@@ -3,7 +3,7 @@ import ConnectivityFlow from './ConnectivityFlow';
 
 export const metadata: Metadata = {
   title: 'Talunza Connect | Starlink, Wi-Fi, Schools, Hotspots & Dead-Zone Links',
-  description: 'Starlink-first connectivity packages for homes, bars, schools, farms and remote sites around Chiredzi, Chilonga and the Lowveld.',
+  description: 'Outcome-first connectivity assessments and packages for homes, bars, schools, farms and remote sites around Chiredzi, Chilonga and the Lowveld.',
   alternates: { canonical: 'https://talunza.co.zw/technical/connectivity/' },
 };
 
@@ -135,14 +135,14 @@ export default function Page() {
         <div className="heroGrid">
           <div>
             <p className="eyebrow">TALUNZA CONNECT · CHILONGA · CHIREDZI · LOWVELD</p>
-            <h1>Start with Starlink. Make it reach.</h1>
-            <p className="heroCopy">Starlink is our default internet source for places where dependable fixed broadband is difficult. Talunza then turns that single connection into useful coverage for a home, bar, school, farm, lodge or remote site.</p>
+            <h1>Make your network work for you.</h1>
+            <p className="heroCopy">Keep your existing internet or local network. Improve coverage, manage vouchers, separate users, connect equipment or assess an alternative internet source — only where you need it.</p>
             <div className="actions">
               <a className="primary" href={siteSurvey}>Build my setup</a>
               <a className="secondary" href="tel:+263777323918">Call Talunza</a>
               <a className="secondary" href="./infrastructure/">Servers &amp; resilient infrastructure</a>
             </div>
-            <div className="trustRow"><span>One named package</span><span>Clear quotations</span><span>Starlink-first</span><span>Expandable later</span></div>
+            <div className="trustRow"><span>One named package</span><span>Clear quotations</span><span>Reuse first</span><span>Expandable later</span></div>
           </div>
           <aside className="heroPanel signalPanel">
             <p>WHAT DO YOU NEED?</p>
@@ -231,7 +231,7 @@ export default function Page() {
 
         <div className="pricingNote">
           <strong>Simple rule:</strong>
-          <p>Starlink is the source. Talunza Connect packages distribute, control or extend it. Extra poles, unusually long cable runs, transport, civil work, difficult roof access and non-standard hardware are quoted after survey. Additional Ethernet cable is included in the quotation where required. Starlink monthly service is paid separately.</p>
+          <p>Use an existing suitable connection where possible. Starlink is one option; packages distribute, control or extend connectivity. Extra poles, unusually long cable runs, transport, civil work, difficult roof access and non-standard hardware are quoted after survey. Additional Ethernet cable is included in the quotation where required. Starlink monthly service is paid separately.</p>
         </div>
       </section>
 
@@ -239,7 +239,7 @@ export default function Page() {
         <div className="splitGrid">
           <div>
             <p className="eyebrow">A BIGGER CONNECTIVITY BUSINESS</p>
-            <h2>One dish can become local infrastructure.</h2>
+            <h2>Your existing network can do more.</h2>
             <p className="flowLead">Talunza Connect is designed as a system, not a pile of routers. Start with an internet source, cover the immediate site, control who uses it, then extend it to another building or dead zone when the economics make sense.</p>
           </div>
           <ConnectivityFlow />
@@ -264,7 +264,7 @@ export default function Page() {
         <div>
           <p className="eyebrow">TALUNZA CONNECT</p>
           <h2>One source. The right reach.</h2>
-          <p>Tell us where you are, whether Starlink is already installed, and what place cannot connect. We turn that into a named package and a clear quotation.</p>
+          <p>Tell us your general area, what network you already have and which problem you want solved. We turn that into a named package and a clear quotation.</p>
         </div>
         <div className="contactActions">
           <a className="primary" href={siteSurvey}>Build my setup</a>

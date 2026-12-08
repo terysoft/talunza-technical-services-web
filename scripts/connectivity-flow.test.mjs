@@ -57,3 +57,21 @@ test('quote brief reflects every selected requirement and cannot leak supplier c
  assert.ok(ui.includes('encodeURIComponent(brief)'));
  assert.ok(ui.includes('Nothing is sent automatically'));
 });
+
+
+test('vouchers only and segmentation only do not imply new coverage or remote links',()=>{
+ const existing={source:'existing',access:'voucher',coverage:'existing',remote:false,tier:'economy'};
+ assert.deepEqual(configureNetwork(existing).roles.map(x=>x.id),['source','gateway','support']);
+ assert.deepEqual(configureNetwork({...existing,access:'segmented'}).roles.map(x=>x.id),['source','gateway','support']);
+ assert.ok(configureNetwork({...existing,access:'voucher-segmented'}).roles.some(x=>x.id==='segmentation'));
+ assert.ok(buildNetworkQuoteBrief(existing).includes('no extension requested'));
+});
+test('optional requirements are independent and invalid flags fail closed',()=>{
+ const local={source:'local-only',access:'unchanged',coverage:'existing',remote:false,tier:'economy'};
+ for(const key of ['backup','monitor','camera','diagnose']){
+  const r=configureNetwork({...local,[key]:true});assert.deepEqual(r.roles.map(x=>x.id),['source',key,'support']);
+  assert.equal(configureNetwork({...local,[key]:'true'}).status,'INVALID_INPUT');
+ }
+ const ui=read('app/connectivity/ConnectivityFlow.tsx');
+ assert.ok(ui.includes('Keep current coverage'));assert.ok(ui.includes('setShareBrief(false)'));
+});

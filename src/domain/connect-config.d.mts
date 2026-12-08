@@ -1,8 +1,12 @@
 export type NetworkRequirements = {
- source:'new-starlink'|'existing'|'lte'|'unknown';
- access:'private'|'voucher'|'segmented';
- coverage:'indoor'|'outdoor'|'both'|'wired';
+ source:'new-starlink'|'existing'|'lte'|'unknown'|'local-only';
+ access:'private'|'voucher'|'segmented'|'unchanged'|'voucher-segmented';
+ coverage:'indoor'|'outdoor'|'both'|'wired'|'existing';
  remote:boolean;
+ backup?:boolean;
+ monitor?:boolean;
+ camera?:boolean;
+ diagnose?:boolean;
  tier:'economy'|'balanced'|'capacity';
 };
 export type NetworkRole={id:string;label:string;reason:string};
